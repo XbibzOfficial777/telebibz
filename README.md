@@ -5,7 +5,7 @@
 <br>
 
 <a href="https://www.npmjs.com/package/@xbibzlibrary/telebibz" title="Open telebibz on npm">
-  <img src="https://imgbs.com/uploads/telebibz-d7b30671.png" alt="telebibz — Telegram Bot Library" width="560">
+  <img src="https://raw.githubusercontent.com/XbibzOfficial777/telebibz/refs/heads/main/assets/telebibz-logo.png" alt="telebibz — Telegram Bot Library" width="560">
 </a>
 
 <br><br>
