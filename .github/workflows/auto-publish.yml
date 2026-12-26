@@ -74,7 +74,9 @@ jobs:
           process.stdout.write(next.join('.'));
           NODE
           )
-          npm version "$next" --no-git-tag-version
+          if [ "$next" != "$current" ]; then
+            npm version "$next" --no-git-tag-version
+          fi
           echo "version=$next" >> "$GITHUB_OUTPUT"
           echo "Publishing version $next (source: $current, npm latest: $latest)"
 
