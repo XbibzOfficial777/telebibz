@@ -51,3 +51,5 @@ const bot = new TeleBibz(token);
 ```
 
 TeleBibz menggunakan CommonJS di paket saat ini, jadi contoh JavaScript memakai `require`. TypeScript bisa mengimpor deklarasi tipe paket; lihat [panduan TypeScript](/reference/typescript).
+
+Pengaturan yang dikelola Telegram—mode inline, grup, topik, dan mode callback—ditetapkan terpisah melalui [`bot.setMySettings()`](/guide/bot-settings).

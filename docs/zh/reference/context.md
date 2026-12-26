@@ -13,13 +13,14 @@ TeleBibz 会为每个更新创建一个 `Context`，并将其传给匹配的中�
 | --- | --- |
 | `ctx.update` | 原始 Telegram Update。 |
 | `ctx.api` | 调用 Bot API 方法的客户端。 |
-| `ctx.me` | 初始化完成后的机器人身份信息。 |
+| `ctx.me` | 初始化完成后的机器人 `BotFullInfo`。 |
 | `ctx.msg` | 更新关联的消息（若存在）。 |
 | `ctx.chat`, `ctx.from` | 关联的聊天和发送者（若存在）。 |
 | `ctx.chatId`, `ctx.msgId` | 相关聊天 ID 与消息 ID。 |
 | `ctx.match` | `bot.cmd()` 匹配的命令后文本。 |
 | `ctx.session` | 当前配置的 session key 对应状态。 |
 | `ctx.guestQueryId` | 更新包含时的 guest query ID。 |
+| `ctx.writeAccessAllowed`, `ctx.inviter` | 写入权限服务消息与邀请所有者（如有，Bot API 10.5）。 |
 
 ## 消息
 

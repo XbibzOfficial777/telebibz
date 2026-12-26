@@ -19,6 +19,7 @@ const { broadcast } = require('./lib/broadcast');
 const { autoRetry, throttler, limiter } = require('./lib/ratelimit');
 const { matchInlineQuery, iq } = require('./lib/inline-query');
 const { Menu, MenuContainer } = require('./lib/menus');
+const { normalizeBotSettings, botInviteLink, privateTopicLink } = require('./lib/bot-settings');
 
 const say = {
   html: (text, extra = {}) => ({ ...extra, text, parse_mode: 'HTML' }),
@@ -37,7 +38,9 @@ module.exports = {
   File, InputFile, InputMediaBuilder, InputPaidMediaBuilder,
   // Rich Messages (Bot API 10.3)
   rich, RichMessageBuilder, inputRichMessage,
-  // complete raw Bot API method registry (193 methods, Bot API 10.4)
+  // Registry lengkap nama metode Bot API (194 metode, Bot API 10.5)
+  // Pengaturan bot (Bot API 10.5)
+  normalizeBotSettings, botInviteLink, privateTopicLink,
   TELEGRAM_API_METHODS,
   // api & transport
   makeApi, createTransport, createDownloader, ApiError,

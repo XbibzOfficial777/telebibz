@@ -3,41 +3,42 @@ layout: home
 hero:
   name: TeleBibz
   text: 面向 Node.js 的 Telegram Bot API 库
-  tagline: 处理更新、组合中间件，并通过一个库调用 Bot API。
+  tagline: 处理器、中间件、Wizard、菜单、会话，以及全部 194 个带类型的 Bot API 10.5 方法，集于一个软件包。
   image:
     src: /telebibz-hero.svg
-    alt: TeleBibz 代码与 Telegram 机器人回复示例
+    alt: ''
 features:
   - icon:
       src: /feature-start.svg
-      alt: 代码图标
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: 快速开始
-    details: 安装软件包，设置 BotFather 令牌，然后启动长轮询。
+    title: 194 个带类型的 Bot API 方法
+    details: 完整的 Bot API 10.5 接口，包括 setMySettings，并附带 TypeScript 类型声明。
+    link: /zh/reference/methods
+    linkText: 查看方法列表
   - icon:
       src: /feature-modules.svg
-      alt: 模块图标
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: 统一的 API
-    details: 使用处理器、Context、键盘、菜单、Wizard、会话和文件上传。
+    title: 内置 Wizard、菜单与会话
+    details: 带验证的分步表单、多级 inline 菜单和按用户隔离的会话。
+    link: /zh/guide/wizard
+    linkText: 打开 Wizard 指南
   - icon:
       src: /feature-reliable.svg
-      alt: 可靠性图标
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: 运行控制
-    details: 配置 Webhook、速率限制、重试、错误处理和测试传输。
+    title: 429 重试与抗 409 冲突轮询
+    details: 速率限制、Webhook 去重、优雅停机，以及可离线测试的 transport。
+    link: /zh/guide/reliability
+    linkText: 阅读可靠性指南
 ---
-
-<div class="telebibz-note">
-  <strong>从这里开始</strong>
-  <p>先阅读<a href="/zh/guide/getting-started">安装指南</a>，再了解<a href="/zh/guide/handlers">处理器</a>和 <a href="/zh/reference/api">Bot API 参考</a>。</p>
-</div>
 
 ## 学习路径
 
@@ -48,11 +49,7 @@ features:
   <DocCard icon="bot" href="/zh/guide/wizard" title="04 · Wizard" description="通过验证与选项创建分步表单。" />
 </div>
 
-## 关于 TeleBibz
-
-TeleBibz 是面向 Node.js 的 Telegram Bot API 库，以 [`@xbibzlibrary/telebibz`](https://www.npmjs.com/package/@xbibzlibrary/telebibz) 发布。当前版本需要 **Node.js 18 或更高版本**，并附带 TypeScript 类型声明。
-
-本文档涵盖处理器、中间件、会话、键盘、媒体、Rich Messages 和部署。关于最新接口参数、权限与限制，请参阅 [Telegram Bot API 官方文档](https://core.telegram.org/bots/api)。
+需要 **Node.js 20 或更高版本**。关于最新接口参数、权限与限制，请参阅 [Telegram Bot API 官方文档](https://core.telegram.org/bots/api)。
 
 <div class="telebibz-note">
   <strong>机器人令牌</strong>

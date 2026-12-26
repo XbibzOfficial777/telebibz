@@ -1,4 +1,6 @@
-# 📖 Analisis Lengkap telebibz v3.1.2
+# Analisis Lengkap telebibz v3.1.2
+
+> Dokumen historis untuk versi 3.1.2. Arsitektur dasarnya masih relevan, tetapi angka metode, test, versi Node, dan permukaan API sudah digantikan rilis 3.3.0 / Bot API 10.5; lihat `CHANGELOG.md` dan dokumentasi web.
 
 > Hasil studi kode repo `github.com/XbibzOfficial777/telebibz` —
 > logic, fungsi, alur & workflow. Diperbarui 2026-09-28.

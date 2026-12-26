@@ -34,7 +34,7 @@
   --vp-c-text-1: var(--foreground);
   --vp-c-text-2: var(--muted-foreground);
   --vp-c-text-3: color-mix(in oklab, var(--muted-foreground) 72%, var(--background));
-  --vp-code-block-bg: #1d292f;
+  --vp-code-block-bg: #1c2a26;
   --vp-code-block-color: #f1f3f0;
   --vp-button-brand-bg: #45665e;
   --vp-button-brand-hover-bg: #36564f;
@@ -81,7 +81,11 @@ html[lang^='zh'] .VPHomeHero .text,
 html[lang^='zh'] .vp-doc h1,
 html[lang^='zh'] .vp-doc h2,
 html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
-.VPNavBar { backdrop-filter: saturate(120%) blur(12px); }
+.VPNavBar { backdrop-filter: saturate(120%) blur(8px); }
+@media (max-width: 767px) {
+  /* Blur full-width sticky mahal di HP kelas bawah; pakai latar solid. */
+  .VPNavBar { backdrop-filter: none; background: var(--vp-c-bg); }
+}
 .VPNavBarTitle .title { font-weight: 720; letter-spacing: -0.025em; }
 .VPNavBarTitle .logo { max-width: 130px; width: auto; height: 34px; object-fit: contain; }
 .VPNavBarTitle .title span:not(.VPNavBarTitle) { font-weight: 700; }
@@ -91,15 +95,16 @@ html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
 .VPHomeHero .image-bg { opacity: 0.8; }
 .VPFeature {
   border: 1px solid var(--vp-c-divider) !important;
-  border-radius: 18px !important;
+  border-radius: 14px !important;
   background: var(--vp-c-bg) !important;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 1px 2px rgba(19, 52, 39, 0.04);
+  transition: transform 200ms var(--ease-out), border-color 200ms ease;
 }
 .VPFeature:hover {
-  border-color: rgba(69, 102, 94, 0.32) !important;
-  box-shadow: 0 14px 36px rgba(19, 52, 39, 0.07);
-  transform: translateY(-3px);
+  border-color: rgba(69, 102, 94, 0.38) !important;
+  transform: translateY(-2px);
 }
+.VPFeature .link-text { color: var(--vp-c-brand-1); font-weight: 650; }
 .VPFeature .icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 12px; background: var(--muted); }
 .VPFeature .icon img { width: 21px; height: 21px; }
 .vp-doc h1, .vp-doc h2, .vp-doc h3 { letter-spacing: -0.035em; }
@@ -148,8 +153,8 @@ html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
 .mobile-sheet-description { margin-top: 4px; color: var(--muted-foreground); font-size: 12px; }
 .mobile-sheet-close { margin: -4px -4px 0 0; }
 .mobile-sheet-nav { display: grid; gap: 21px; padding: 20px 0; }
-.mobile-sheet-label { margin: 0 0 7px; color: var(--muted-foreground); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-.mobile-sheet-link { display: flex; align-items: center; justify-content: space-between; border-radius: 8px; padding: 8px 9px; color: var(--foreground); font-size: 13px; text-decoration: none; }
+.mobile-sheet-label { margin: 0 0 7px; color: var(--muted-foreground); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.mobile-sheet-link { display: flex; min-height: 44px; align-items: center; justify-content: space-between; border-radius: 8px; padding: 8px 9px; color: var(--foreground); font-size: 13px; text-decoration: none; }
 .mobile-sheet-link:hover, .mobile-sheet-link[aria-current="page"] { background: var(--accent); color: var(--accent-foreground); }
 .mobile-sheet-link svg { opacity: .45; }
 .mobile-sheet-current { color: var(--muted-foreground); font-size: 10px; }
@@ -163,16 +168,14 @@ html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
 .doc-card-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); border-radius: 11px; background: var(--muted); color: var(--primary); }
 .doc-card-copy { display: grid; min-width: 0; flex: 1; gap: 4px; }
 .doc-card-copy strong { color: var(--foreground); font-size: 13px; font-weight: 700; }
-.doc-card-copy span { color: var(--muted-foreground); font-size: 11px; line-height: 1.55; }
+.doc-card-copy span { color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
+.doc-card:focus-visible { outline: none; }
+.doc-card:focus-visible .doc-card-shell { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 .doc-card-arrow { color: var(--muted-foreground); opacity: .55; transition: transform .16s ease, opacity .16s ease; }
 .doc-card:hover .doc-card-arrow { transform: translateX(3px); opacity: 1; }
 .telebibz-note { border: 1px solid color-mix(in oklab, var(--primary) 20%, var(--border)); border-radius: 14px; background: color-mix(in oklab, var(--primary) 7%, var(--background)); padding: 17px 19px; }
 .telebibz-note p:last-child { margin-bottom: 0; }
 .telebibz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
-.telebibz-grid a { display: block; border: 1px solid var(--vp-c-divider); border-radius: 15px; background: var(--vp-c-bg-soft); padding: 18px 19px; color: var(--vp-c-text-1); text-decoration: none; transition: transform 160ms ease, border-color 160ms ease; }
-.telebibz-grid a:hover { border-color: var(--vp-c-brand-1); transform: translateY(-2px); }
-.telebibz-grid strong { display: block; margin-bottom: 5px; }
-.telebibz-grid span { color: var(--vp-c-text-2); font-size: 13px; }
 
 @media (max-width: 1024px) {
   .mobile-sheet-trigger { display: inline-flex; }
@@ -232,7 +235,7 @@ html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
 }
 .doc-locale-item {
   display: flex;
-  min-height: 38px;
+  min-height: 40px;
   align-items: center;
   border-radius: 8px;
   padding: 0 10px;
@@ -242,9 +245,136 @@ html[lang^='zh'] .vp-doc h3 { letter-spacing: 0; }
   outline: none;
 }
 .doc-locale-item[data-highlighted] { background: var(--vp-c-bg-soft); color: var(--vp-c-brand-1); }
+.doc-locale-item:focus-visible, .mobile-sheet-link:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 1px; }
 .mobile-sheet-current-locale { margin: 0 0 5px; padding: 0 9px; color: var(--muted-foreground); font-size: 11px; }
 @media (max-width: 767px) {
   .doc-locale-trigger { width: 36px; padding: 0; }
   .doc-locale-label, .doc-locale-chevron { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .doc-locale-trigger { transition: none; } }
+
+
+/* ---------- Animasi: transform + opacity saja, sekali jalan ----------
+   Tidak ada animasi loop/parallax. Semua dimatikan prefers-reduced-motion. */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+  --dur-slow: 520ms;
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-img {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.VPHomeHero .name,
+.VPHomeHero .text,
+.VPHomeHero .tagline,
+.telebibz-home-actions,
+.install-bar {
+  animation: hero-in var(--dur-slow) var(--ease-out) both;
+}
+.VPHomeHero .text { animation-delay: 60ms; }
+.VPHomeHero .tagline { animation-delay: 120ms; }
+.telebibz-home-actions { animation-delay: 180ms; }
+.install-bar { animation-delay: 240ms; }
+.VPHomeHero .image { animation: hero-img 700ms var(--ease-out) both; }
+.VPDoc .content-container { animation: page-in var(--dur-med) ease-out both; }
+
+/* Reveal saat scroll: class is-in ditambah IntersectionObserver sekali,
+   lalu elemen tidak diamati lagi. Tanpa JS, konten tetap terlihat. */
+html.reveal-ready [data-reveal] {
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.reveal-ready [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Navigasi: garis bawah bergerak, bukan ganti warna mendadak. */
+.VPNavBarMenuLink { position: relative; }
+.VPNavBarMenuLink::after {
+  content: '';
+  position: absolute;
+  left: 12px; right: 12px; bottom: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-brand-1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.VPNavBarMenuLink:hover::after,
+.VPNavBarMenuLink.active::after { transform: scaleX(1); }
+.VPSidebarItem .link { transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease; border-radius: 8px; }
+.VPButton { transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease; }
+.VPButton:active { transform: scale(.98); }
+.vp-doc a { transition: color var(--dur-fast) ease; }
+
+/* Baris perintah install di hero, dengan tombol salin. */
+.install-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  color: var(--vp-c-text-1);
+  max-width: 100%;
+}
+.install-bar code { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.install-bar code::-webkit-scrollbar { display: none; }
+.install-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font: inherit;
+  font-family: var(--vp-font-family-base);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.install-copy:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.install-copy:active { transform: scale(.97); }
+.install-copy:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHomeHero .name, .VPHomeHero .text, .VPHomeHero .tagline,
+  .telebibz-home-actions, .install-bar, .VPHomeHero .image,
+  .VPDoc .content-container { animation: none; }
+  html.reveal-ready [data-reveal] { transition: none; }
+  html.reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+  .VPNavBarMenuLink::after { transition: none; }
+}
+
+
+@media (max-width: 560px) {
+  .install-bar {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 12px;
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+  .install-bar code { min-width: 0; }
+  .install-copy { flex: 0 0 auto; padding: 0 8px; }
+}

@@ -18,6 +18,7 @@ The TeleBibz repository includes JavaScript examples in [`examples/`](https://gi
 | [`07-inline-query.js`](https://github.com/XbibzOfficial777/telebibz/blob/main/examples/07-inline-query.js) | Inline mode. |
 | [`08-rich-message.js`](https://github.com/XbibzOfficial777/telebibz/blob/main/examples/08-rich-message.js) | Rich Messages, callbacks, and drafts. |
 | [`09-widget.js`](https://github.com/XbibzOfficial777/telebibz/blob/main/examples/09-widget.js) | Bot API 10.4 HTML widgets: send, answer queries, edit data. |
+| [`10-bot-settings.js`](https://github.com/XbibzOfficial777/telebibz/blob/main/examples/10-bot-settings.js) | Bot API 10.5: BotFullInfo, setMySettings, owner invitations, callbacks without message. |
 
 The repository examples use `require('..')` because they run from inside the repository. In a separate bot project, use `require('@xbibzlibrary/telebibz')` instead.
 ## Service bot with throttling and graceful shutdown

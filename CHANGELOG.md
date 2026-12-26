@@ -1,5 +1,44 @@
 # Changelog
 
+## 3.3.0 — Telegram Bot API 10.5 (2026-12-26)
+
+### Bot API 10.5
+
+- Registry naik dari **193 → 194 metode** dengan `setMySettings`. `bot.setMySettings()` dan `api.setMySettings()` memvalidasi nama field, tipe, dan enum di klien sebelum request dikirim; field terkait pada `bot.botInfo` diperbarui setelah panggilan berhasil.
+- `getMe()` dan `bot.init()` mengembalikan `BotFullInfo`, termasuk `active_usernames`, `inline_query_placeholder`, `needs_inline_query_location`, dan `has_topic_sidebar`. Alias lama `UserFromGetMe` tetap tersedia sebagai deprecated.
+- Perintah melalui username tambahan di `active_usernames` dikenali.
+- `bot.inviteLink()`, `botInviteLink()`, dan `privateTopicLink()` membuat tautan undangan owner serta topik privat dengan validasi username.
+- Filter `message:write_access_allowed`, `ctx.writeAccessAllowed`, dan `ctx.inviter` menangani undangan owner.
+- Callback `callback_query_mode: 'auto' | 'inline'` tanpa `message` ditangani Context: edit memakai `inline_message_id`, ephemeral reply menghilangkan `chat_id` yang tidak diketahui, dan operasi yang membutuhkan pesan memberi error jelas.
+- Kutipan rich yang dapat diperluas memakai `blocks` sesuai Bot API 10.5; builder tetap menerima teks lama dan membungkusnya menjadi blok paragraf.
+- Dokumentasi tiga bahasa ditambah panduan pengaturan bot; contoh baru `examples/10-bot-settings.js`.
+
+### Logic dan UX bot
+
+- Throttler kini mengatur jarak antar-start request, bukan menserialisasi penyelesaian request, dan tidak memblokir panggilan lain di belakang long-poll `getUpdates`. `autoRetry` hanya mengulang error 429 dan tidak menunggu `retry_after` di atas batas yang ditetapkan.
+- Session `onlyWhenChanged` mendeteksi mutasi nested, termasuk progres wizard. Cache session key dipisahkan per konfigurasi middleware.
+- Filter Composer yang salah ketik ditolak saat registrasi. Urutan onion untuk beberapa handler dalam satu registrasi diperbaiki, dan `next()` yang tidak di-await tetap ditunggu.
+- Wizard memakai registry per instance, tidak menelan callback/perintah lain, menampilkan progres `{step}`/`{total}`, mempertahankan pertanyaan saat validasi gagal, memberi petunjuk untuk input non-teks, dan tidak memajukan state bila pertanyaan gagal terkirim.
+- Webhook hanya menandai update sebagai duplikat setelah proses berhasil pada mode `awaitProcessing`; kegagalan `onError` di latar belakang tidak menjadi unhandled rejection.
+- `launch()` ganda ditolak, signal handler dilepas saat berhenti, dan sleep polling dapat diinterupsi `stop()`.
+- Broadcast mengisolasi kegagalan per penerima dan tidak mengizinkan payload membajak `chat_id`.
+- Transport mempertahankan `null`, menghormati `toJSON()`, mengubah Buffer/Uint8Array menjadi lampiran multipart, dan menolak payload sirkular sebelum request. File dari stream di-cache untuk retry; unduhan gagal tidak meninggalkan file parsial.
+- Token API tidak muncul melalui `util.inspect`/spread. Nama metode proxy yang salah ketik gagal dengan saran ejaan; metode custom tetap melalui `api.callApi()`.
+- Label menu dapat berupa fungsi keadaan, submenu yang hilang memberi alert, ID menu duplikat ditolak, dan label bawaan wizard/menu/konfirmasi dibuat bersih tanpa emoji atau warna destruktif untuk batal.
+
+### Dokumentasi web
+
+- Homepage tiga bahasa dipadatkan: klaim terverifikasi, kartu fitur dapat diklik, perintah install dengan tombol salin, dan fakta Node.js 20+/194 metode yang konsisten.
+- Animasi hero, reveal saat scroll, transisi navigasi, dan diagram arsitektur memakai `transform`/`opacity` sekali jalan, menghormati `prefers-reduced-motion`, dan tidak memakai library animasi tambahan.
+- Diagram tidak lagi menjebak scroll roda mouse/sentuh vertikal; zoom roda mouse memerlukan Ctrl/Cmd. Flow WhatsBibz yang tidak terpakai dihapus dari bundle docs.
+- Logo dan simbol dioptimasi dari total sekitar 3 MB menjadi sekitar 49 KB. CSS/registrasi komponen mati dibersihkan.
+- README Inggris/Indonesia dibersihkan dari badge berlebihan, statistik basi, dan klaim superlatif; angka diperbarui ke 194 metode, 10 contoh, dan 93 pemeriksaan offline.
+
+### Verifikasi dan batasan
+
+- Pemeriksaan offline naik menjadi **93** (59 fitur + 34 audit), ditambah typecheck TypeScript dan build dokumentasi.
+- `setMySettings` dan alur undangan owner belum diuji live dengan token bot sungguhan pada rilis ini; validasinya memakai transport mock dan server HTTP lokal.
+
 ## 3.2.1 — 2026-11-17
 
 Terbit otomatis lewat workflow `auto-publish` (selalu menaikkan patch dari `package.json`),

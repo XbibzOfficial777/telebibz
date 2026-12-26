@@ -112,7 +112,7 @@ Custom emoji 必须使用真实的 Telegram custom emoji ID。替代文字仅作
 | --- | --- | --- |
 | 文本 | `paragraph(text)`, `heading(text, size)`, `pre(text, language)`, `footer(text)`, `divider()` | Heading 尺寸为 1–6；`pre` 可指定代码语言。 |
 | 公式与锚点 | `mathBlock(expression)`, `anchor(name)` | 公式区块与锚点目标。 |
-| 列表与引用 | `list(items)`, `quote(blocks, credit)`, `expandableQuote(text, credit)`, `pullQuote(text, credit)` | 列表项可为字符串或结构化对象；引用可嵌套区块。 |
+| 列表与引用 | `list(items)`, `quote(blocks, credit)`, `expandableQuote(blocksOrText, credit)`, `pullQuote(text, credit)` | 列表项可为字符串或结构化对象；引用可嵌套区块。 |
 | 表格与折叠内容 | `table(cells, options)`, `details(summary, blocks, open)` | 表格支持 `bordered`、`striped`、`compact`、`caption`；details 可默认展开。 |
 | 位置 | `map(location, zoom, width, height, caption, credit)` | `location` 格式为 `{ latitude, longitude }`。 |
 | 媒体 | `animation(media, caption)`, `audio(media, caption)`, `document(media, caption)`, `photo(media, caption)`, `video(media, caption)`, `voiceNote(media, caption)` | 接收 `InputMedia*` 对象并支持 multipart 上传。 |
@@ -237,7 +237,7 @@ Guest query 必须包含来自真实 Telegram 更新的 `guest_query_id`。对�
 
 ## Bot API 访问与类型
 
-此版本的 TeleBibz 注册表识别 **193 个方法名称**，并为 TypeScript 中的 `api.callApi()` 和 `api.raw()` 提供 payload 类型。运行时代理也可按名称访问新增方法，但 JavaScript 的动态代理调用不会自动验证 payload。
+此版本的 TeleBibz 注册表识别 **194 个方法名称**，并为 TypeScript 中的 `api.callApi()` 和 `api.raw()` 提供 payload 类型。运行时代理提供注册表中的 194 个方法名；未知名称会直接报错并给出拼写建议。自定义方法仍可通过 `api.callApi()` 调用。
 
 ```js
 await ctx.api.callApi('sendRichMessage', {
@@ -246,15 +246,15 @@ await ctx.api.callApi('sendRichMessage', {
 });
 ```
 
-导出的类型包括 `TelegramMethodName`、`TelegramMethodPayload<M>`、`TelegramMethodResult<M>`、`TelegramApiMethods`、`TelegramApiPayloads` 和 `TelegramTypes` namespace。请参阅 [TypeScript](/zh/reference/typescript) 与 [193 个方法列表](/zh/reference/methods)。类型定义不保证每个方法都能通过真实请求；部分方法需要真实 update、管理员权限、购买行为或特定聊天上下文。
+导出的类型包括 `TelegramMethodName`、`TelegramMethodPayload<M>`、`TelegramMethodResult<M>`、`TelegramApiMethods`、`TelegramApiPayloads` 和 `TelegramTypes` namespace。请参阅 [TypeScript](/zh/reference/typescript) 与 [194 个方法列表](/zh/reference/methods)。类型定义不保证每个方法都能通过真实请求；部分方法需要真实 update、管理员权限、购买行为或特定聊天上下文。
 
 ## Payload 限制、错误与校验
 
-随包提供的 Bot API 10.4 schema 记录了 Rich Message 限制：**32,768 个 UTF-8 字符**、包含嵌套区块在内的 **500 个区块**、**16 层嵌套**、**50 个媒体附件**和**20 列表格**。Map 区块的缩放范围为 0–24，宽高为 0–10,000；按钮区块包含 1–8 个按钮。Telegram 可能调整限制；构造大型 payload 前请核对[官方文档](https://core.telegram.org/bots/api)。
+随包提供的 Bot API 10.5 schema 记录了 Rich Message 限制：**32,768 个 UTF-8 字符**、包含嵌套区块在内的 **500 个区块**、**16 层嵌套**、**50 个媒体附件**和**20 列表格**。Map 区块的缩放范围为 0–24，宽高为 0–10,000；按钮区块包含 1–8 个按钮。Telegram 可能调整限制；构造大型 payload 前请核对[官方文档](https://core.telegram.org/bots/api)。
 
 - `RICH_MESSAGE_VIDEO_INVALID`：Rich animation 区块可尝试 MP4。
 - `BOT_NOT_ADMIN`：检查机器人权限和方法资格；该错误不一定表示 JSON payload 无效。
 - `chat not found`：私聊接收者通常需要先打开机器人并点击 **Start**。
 - 上传错误：检查路径或 stream、MIME 类型、文件大小以及 `File`/`InputFile` 用法。
 
-API 验证结果和实时测试限制请参阅[仓库验证报告](https://github.com/XbibzOfficial777/telebibz/blob/main/VERIFIKASI-MENDALAM.md)。并非所有 193 个方法都经过实时调用；支付、管理员权限、用户事件和交互操作需要真实环境。
+API 验证结果和实时测试限制请参阅[仓库验证报告](https://github.com/XbibzOfficial777/telebibz/blob/main/VERIFIKASI-MENDALAM.md)。并非所有 194 个方法都经过实时调用；支付、管理员权限、用户事件和交互操作需要真实环境。

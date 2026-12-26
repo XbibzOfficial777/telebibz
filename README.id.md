@@ -1,76 +1,45 @@
 <div align="center">
 
-[🇬 **English**](README.md) · [🇮 **Indonesia**](README.id.md)
+[English](README.md) · [Bahasa Indonesia](README.id.md)
 
 <br>
 
-<a href="https://www.npmjs.com/package/@xbibzlibrary/telebibz" title="Buka telebibz di npm">
-  <img src="https://imgbs.com/uploads/telebibz-d7b30671.png" alt="telebibz — Telegram Bot Library" width="560">
+<a href="https://www.npmjs.com/package/@xbibzlibrary/telebibz" title="Buka TeleBibz di npm">
+  <img src="https://raw.githubusercontent.com/XbibzOfficial777/telebibz/main/assets/telebibz-logo.png" alt="TeleBibz" width="560">
 </a>
 
-<br><br>
+**Library Telegram Bot API untuk Node.js 20+.**<br>
+Handler, middleware, wizard, menu, session, dan seluruh 194 metode Bot API 10.5 bertipe dalam satu package.
 
-**Library Telegram paling gampang untuk Node.js — set fitur penuh setara grammY.**<br>
-Recode mandiri atas arsitektur elegan [grammY](https://grammy.dev), dengan dependency
-produksi yang *benar-benar dipakai*, dokumentasi 🇮🇩 Indonesia-first, dan nol drama.
-
-<br>
-
-[![npm version](https://img.shields.io/npm/v/@xbibzlibrary/telebibz?style=for-the-badge&logo=npm&logoColor=white&color=CB3837&label=telebibz)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![downloads](https://img.shields.io/npm/dm/@xbibzlibrary/telebibz?style=for-the-badge&logo=npm&logoColor=white&color=green&label=unduh%2Fbulan)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![node](https://img.shields.io/node/v/@xbibzlibrary/telebibz?style=for-the-badge&logo=node.js&logoColor=white&color=339933&label=node)](https://nodejs.org)
-[![tests](https://img.shields.io/badge/test-66%2F66%20lulus-brightgreen?style=for-the-badge&logo=checkmarx&logoColor=white)](#-test--bukti-live)
-[![size](https://img.shields.io/badge/kode-2.1k%20baris-orange?style=for-the-badge&logo=codeigniter&logoColor=white)](#-analitik--statistik)
-[![license](https://img.shields.io/npm/l/@xbibzlibrary/telebibz?style=for-the-badge&color=blue)](LICENSE)
-[![views](https://komarev.com/ghpvc/?username=XbibzOfficial777&repo=telebibz&style=for-the-badge&color=blueviolet&label=kunjungan+repo)](https://github.com/XbibzOfficial777/telebibz)
-
-<br>
-
-`Xbibz Technology ID`
+[![versi npm](https://img.shields.io/npm/v/@xbibzlibrary/telebibz?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
+[![node](https://img.shields.io/node/v/@xbibzlibrary/telebibz?style=flat-square&logo=node.js&logoColor=white&color=339933)](https://nodejs.org)
+[![lisensi](https://img.shields.io/npm/l/@xbibzlibrary/telebibz?style=flat-square&color=45665e)](LICENSE)
 
 </div>
 
 ---
 
-## 📑 Daftar Isi
-
-| | | |
-|---|---|---|
-| ⚡ [Kenapa telebibz?](#kenapa) | 📊 [Matriks fitur vs grammY](#matriks) | 📥 [Instalasi & persyaratan](#instalasi) |
-| 🚀 [Mulai cepat](#mulai) | 🧠 [Cara kerja (arsitektur)](#arsitektur) | 📖 [Dokumentasi lengkap](#dokumentasi) |
-| 🎛️ [Handler & filter](#handler) | 💬 [Shortcut Context](#context) | 🧱 [Rich Message](#rich-messages) |
-| 🧩 [HTML Widget & TON (10.4)](#widget) | 🍽️ [Menu interaktif](#menu) | 🧙 [Wizard](#wizard) |
-| 🍽️ [Menu interaktif](#menu) | 🧙 [Wizard (form + tombol + edit/delete)](#wizard) | ❓ [Mode inline](#inline) |
-| 📣 [Broadcast](#broadcast) | 📎 [File & media](#file) | 🛡️ [Keandalan & rate limit](#ratelimit) |
-| 🗃️ [Session](#session) | 🇮🇩 [Error manusiawi](#error) | 🕸️ [Webhook & serverless](#webhook) |
-| 🔌 [Transport proxy](#proxy) | 🧪 [Transformer](#transformer) | 📈 [Analitik & statistik](#analitik) |
-| 🧩 [Contoh siap jalan](#contoh) | 🔬 [Test & bukti live](#test) | 📂 [Struktur repo](#struktur) |
-| 🕐 [Changelog](#changelog) | 📄 [Lisensi](#lisensi) | |
-
 <a id="kenapa"></a>
-## ⚡ Kenapa telebibz?
+## Kenapa TeleBibz?
 
-> [!TIP]
-> **Satu prinsip:** semua fitur yang di grammY butuh plugin, di telebibz sudah
-> **bawaan** — wizard, menu, rate-limit, broadcast, download file — dan polling
-> yang *tidak mati* kena 409.
-
-- 🧠 **API grammY yang sudah kamu kenal** — `bot.cmd()`, `bot.hears()`, `ctx.reply()`, middleware, transformer
-- 🧙 **Wizard bawaan v3.1** — form tanya-jawab dengan **tombol pilihan** (reply/inline) dan mode **edit/delete** pesan
-- 🛡️ **Tahan banting** — auto-retry 429, throttler, limiter anti-spam, polling retry saat konflik 409
-- 🇮🇩 **Error manusiawi** — setiap error Telegram diterjemahkan + dikasih saran penyelesaian
-- 🔌 **Proxy API segala metode** — `api.metodeApaPun({...})` otomatis tersedia, bahkan untuk metode yang belum rilis
-- 🪶 **Ringan & jujur** — 4 dependency, semuanya terpakai nyata dan ter-test
+- Model handler yang familiar: `bot.cmd()`, `bot.hears()`, `ctx.reply()`, middleware, dan transformer.
+- Wizard bawaan dengan tombol pilihan reply/inline, validasi, placeholder progres, dan mode `send`/`edit`/`delete`.
+- Menu, session, broadcast, unduhan file, limiter per pengguna, throttler API berbasis jarak antar-start, dan retry 429 yang menghormati `retry_after`.
+- Long polling mencoba lagi saat konflik 409 dan gangguan jaringan dengan jeda terbatas; `stop()` memotong waktu tunggu tersebut.
+- Error Telegram diterjemahkan menjadi penjelasan berbahasa sederhana beserta saran perbaikan.
+- Proxy API menyediakan 194 metode Bot API dalam registry dan menolak nama yang salah ketik dengan saran ejaan. Metode custom tetap tersedia melalui `api.callApi()`.
+- Empat dependency runtime: `axios`, `debug`, `https-proxy-agent`, dan `mime-types`.
 
 <a id="matriks"></a>
-## 📊 Matriks Fitur — parity grammY
+## Fitur
 
 | Fitur | grammY | telebibz |
 |---|:---:|:---:|
-| Proxy API **segala metode** (auto-generated) | ✅ | ✅ |
-| **193 signature payload Bot API spesifik** (`callApi`) | ✅ | ✅ |
+| Metode Bot API terdaftar melalui proxy API | ✅ | ✅ |
+| **194 signature payload Bot API spesifik** (`callApi`) | ✅ | ✅ |
 | Rich Message: block, entity, draft, media, emoji bergerak | beragam per API | ✅ bawaan |
 | HTML Widget, widget query, kartu TON (Bot API 10.4) | ❌ | ✅ bawaan |
+| Pengaturan bot, BotFullInfo, undangan owner (Bot API 10.5) | ❌ | ✅ bawaan |
 | ~60 shortcut bertipe (sendMessage, banChatMember…) | ✅ | ✅ |
 | Context lengkap (~70 pintasan reply/edit/admin/react) | ✅ | ✅ |
 | Context flavor business (`business_connection_id` otomatis) | plugin | ✅ bawaan |
@@ -89,17 +58,17 @@ produksi yang *benar-benar dipakai*, dokumentasi 🇮🇩 Indonesia-first, dan n
 | Keyboard & InlineKeyboard fluent class | ✅ | ✅ |
 | Menu interaktif | plugin | ✅ bawaan `Menu/MenuContainer` |
 | Wizard/percakapan | plugin | ✅ bawaan — **+ tombol pilihan & mode `edit`/`delete`** |
-| Long polling tahan-409 | ❌ (fatal crash) | ✅ bawaan (auto-retry 5 dtk) |
-| Webhook: ACK 200 instan + dedupe `update_id` | ❌ | ✅ bawaan (`awaitProcessing` opsional) |
+| Long polling sadar konflik 409 | ❌ | ✅ bawaan (retry setelah 5 detik) |
+| Webhook: ACK 200 cepat + dedupe `update_id` setelah proses berhasil | ❌ | ✅ bawaan (`awaitProcessing` opsional) |
 | Broadcast siap pakai | ❌ | ✅ `bot.broadcast()` |
-| Humanisasi error + saran (🇮🇩) | ❌ | ✅ `humanize()` |
+| Error berbahasa sederhana + saran | ❌ | ✅ `humanize()` |
 | Banner boot + log debug | ❌ | ✅ (`DEBUG=telebibz*`) |
 | Proxy HTTP(S) untuk VPS | ⚠️ manual | ✅ opsi `proxy` transport |
-| TypeScript | ✅ full | ✅ tipe spesifik untuk 193 metode Bot API |
-| Bahasa dokumentasi | en | **🇬🇧 + 🇮🇩 + 🇨🇳** |
+| TypeScript | ✅ full | ✅ tipe spesifik untuk 194 metode Bot API |
+| Bahasa dokumentasi | en | Indonesia, Inggris, Mandarin sederhana |
 
 <a id="instalasi"></a>
-## 📥 Instalasi & Persyaratan
+## Instalasi & Persyaratan
 
 **Persyaratan:** Node.js ≥ 20 (memakai `FormData`/`Blob` global untuk upload; Node 18 sudah EOL).
 
@@ -111,11 +80,11 @@ yarn add @xbibzlibrary/telebibz
 pnpm add @xbibzlibrary/telebibz
 ```
 
-**Dependency runtime (semuanya dipakai & ter-test):**
+**Dependency runtime:**
 
 | Paket | Untuk |
 |---|---|
-| `axios ^1.20` | transport keep-alive + streaming `downloadFile` |
+| `axios ^1.21.1` | transport keep-alive + streaming `downloadFile` |
 | `mime-types ^3.0` | deteksi content-type upload |
 | `https-proxy-agent ^9.1` | opsi proxy transport VPS |
 | `debug ^4.4` | log `DEBUG=telebibz:net,telebibz:ratelimit` |
@@ -124,7 +93,7 @@ Ambil token bot dari **@BotFather** → `/newbot`. Konstruktor memvalidasi forma
 token (`123456:ABC…`) dan melempar error yang jelas kalau salah.
 
 <a id="mulai"></a>
-## 🚀 Mulai Cepat
+## Mulai Cepat
 
 ```js
 const { TeleBibz } = require('@xbibzlibrary/telebibz');
@@ -149,7 +118,7 @@ BOT_TOKEN=123:abc node index.js
 ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
 ┃  bot      : @botkamu (id 123456)      ┃
 ┃  mode     : long-polling              ┃
-┃  library  : telebibz 3.1.2 (Node.js)  ┃
+┃  library  : telebibz 3.3.0 (Node.js)  ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ✔ menunggu update… (Ctrl+C untuk berhenti)
 ```
@@ -160,7 +129,7 @@ BOT_TOKEN=123:abc node index.js
 > tanpa crash** dan menyala begitu jalur bebas. Tidak perlu PM2 babysitter.
 
 <a id="arsitektur"></a>
-## 🧠 Cara Kerja (Arsitektur)
+## Cara Kerja (Arsitektur)
 
 ```
                        ┌─────────────────────────────────────────────┐
@@ -198,9 +167,9 @@ wizard aktif → lanjut) → error boundary → handler kamu yang cocok jalan �
 jadi `BotError` dan mengalir ke `opts.onError` atau reporter manusiawi.
 
 <a id="dokumentasi"></a>
-## 📖 Dokumentasi Lengkap
+## Dokumentasi Lengkap
 
-### 🏗️ Konstruktor & opsi
+### Konstruktor & opsi
 
 ```js
 const bot = new TeleBibz('TOKEN', {
@@ -215,7 +184,7 @@ const bot = new TeleBibz('TOKEN', {
 ```
 
 <a id="handler"></a>
-### 🎛️ Handler & filter
+### Handler & filter
 
 ```js
 bot.cmd('ping',           (ctx) => ctx.reply('pong'));     // /ping
@@ -254,7 +223,7 @@ bot.cmd('echo', (ctx) => ctx.reply(`argumen: ${ctx.match}`)); // /echo halo → 
 ```
 
 <a id="context"></a>
-### 💬 Shortcut Context
+### Shortcut Context
 
 `ctx` membungkus semua jenis update (message, edited, channel, business,
 callback, inline…) dengan accessor seragam: `chat`, `from`, `chatId`, `msgId`,
@@ -274,11 +243,33 @@ Akun business: balasan dalam konteks business otomatis menyertakan
 `business_connection_id`.
 
 <a id="rich-messages"></a>
-### 🧱 Rich Message, emoji bergerak, media & draft (Bot API 10.4)
+<a id="bot-settings"></a>
+### Pengaturan bot (Bot API 10.5)
+
+`setMySettings` memindahkan konfigurasi bot dari @BotFather ke kode. TeleBibz memvalidasi nama field, tipe, dan nilai enum sebelum request dikirim, lalu memperbarui `bot.botInfo` secara lokal.
+
+```js
+await bot.init();
+await bot.setMySettings({
+  supports_inline_queries: true,
+  inline_query_placeholder: 'Cari produk…',
+  callback_query_mode: 'auto',
+});
+
+console.log(bot.inviteLink()); // https://t.me/botinvite/<username>
+
+bot.on('message:write_access_allowed', (ctx) => {
+  if (ctx.inviter) return ctx.reply(`Diundang oleh ${ctx.inviter.first_name}.`);
+});
+```
+
+Dengan `callback_query_mode: 'auto'` atau `'inline'`, callback dapat membawa `inline_message_id` sebagai pengganti `message`. Helper edit Context dan `ctx.replyEphemeralToCallback()` menangani bentuk tersebut; reaksi dan penghapusan tetap membutuhkan ID chat dan pesan. `getMe()` mengembalikan `BotFullInfo`, termasuk `active_usernames`, dan kutipan rich yang dapat diperluas kini memakai `blocks` (builder tetap menerima teks biasa).
+
+### Rich Message, emoji bergerak, media & draft (Bot API 10.4)
 
 **Rich Message** adalah format Telegram terstruktur: satu pesan dapat memuat rich-text entities, heading, list, kutipan, tabel, peta, tombol, blok media, dan elemen lainnya. TeleBibz menyediakan builder dan shortcut Context; [referensi resmi Telegram Bot API](https://core.telegram.org/bots/api) tetap menjadi sumber otoritatif untuk batasan dan kelayakan fitur.
 
-> **Catatan cakupan:** schema memuat **193 nama metode Bot API** dan payload bertipe melalui `api.callApi()`. Ini tidak berarti seluruh 193 endpoint aman atau bermakna untuk dites live: sebagian memerlukan update nyata, hak admin, pembayaran, atau chat tertentu. Matriks live test dan batasannya ada di [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md).
+> **Catatan cakupan:** schema memuat **194 nama metode Bot API** dan payload bertipe melalui `api.callApi()`. Ini tidak berarti seluruh 194 endpoint aman atau bermakna untuk dites live: sebagian memerlukan update nyata, hak admin, pembayaran, atau chat tertentu. Matriks live test dan batasannya ada di [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md).
 
 #### 1. Pilih tepat satu mode konten
 
@@ -368,7 +359,7 @@ Setiap helper menghasilkan objek `InputRichBlock`. Blok dapat disusun bertingkat
 |---|---|---|
 | Teks | `paragraph(text)`, `heading(text, size)`, `pre(text, language)`, `footer(text)`, `divider()` | ukuran heading 1–6; `pre` dapat menyebut bahasa kode |
 | Rumus/navigasi | `mathBlock(expression)`, `anchor(name)` | pasangan entity inline tersedia untuk isi teks |
-| List/kutipan | `list(items)`, `quote(blocks, credit)`, `expandableQuote(text, credit)`, `pullQuote(text, credit)` | item list bisa string atau item terstruktur; kutipan dapat berisi blok lain |
+| List/kutipan | `list(items)`, `quote(blocks, credit)`, `expandableQuote(blocksOrText, credit)`, `pullQuote(text, credit)` | item list bisa string atau item terstruktur; kutipan dapat berisi blok lain |
 | Tabel/disclosure | `table(cells, options)`, `details(summary, blocks, open)` | tiap sel memberi `align` dan `valign`; opsi tabel: `bordered`, `striped`, `compact`, `caption` |
 | Lokasi | `map(location, zoom, width, height, caption, credit)` | `location` berbentuk `{ latitude, longitude }` |
 | Media | `animation(media, caption)`, `audio(media, caption)`, `document(media, caption)`, `photo(media, caption)`, `video(media, caption)`, `voiceNote(media, caption)` | `media` adalah objek `InputMedia*`; upload `File` dikumpulkan menjadi multipart `attach://` |
@@ -489,7 +480,7 @@ Jawaban guest query membutuhkan `guest_query_id` dari update masuk yang asli; ID
 
 #### 8. Akses penuh Bot API dengan tipe
 
-Semua **193 nama metode dan signature payload** pada schema Bot API vendored tersedia lewat `api.callApi()` dan `api.raw()` di TypeScript:
+Semua **194 nama metode dan signature payload** pada schema Bot API vendored tersedia lewat `api.callApi()` dan `api.raw()` di TypeScript:
 
 ```js
 // JavaScript maupun TypeScript: nama metode + object payload
@@ -512,7 +503,7 @@ Deklarasi ini vendored dari `@grammyjs/types@5.0.0` berlisensi MIT (lihat [`NOTI
 
 #### Batas payload dan pemecahan masalah
 
-Schema tipe Bot API 10.4 mencatat batas Rich Message berikut: **32.768 karakter UTF-8**, **500 block** (termasuk konten nested/list/tabel/kutipan/details), **16 level nesting**, **50 attachment media**, dan **20 kolom tabel**. Block map memakai zoom 0–24 dan lebar/tinggi 0–10.000; block tombol berisi 1–8 tombol. Batas Telegram dapat berubah, jadi cek [referensi resmi](https://core.telegram.org/bots/api) sebelum membuat payload besar. Server Telegram tetap validator terakhir.
+Schema tipe Bot API 10.5 mencatat batas Rich Message berikut: **32.768 karakter UTF-8**, **500 block** (termasuk konten nested/list/tabel/kutipan/details), **16 level nesting**, **50 attachment media**, dan **20 kolom tabel**. Block map memakai zoom 0–24 dan lebar/tinggi 0–10.000; block tombol berisi 1–8 tombol. Batas Telegram dapat berubah, jadi cek [referensi resmi](https://core.telegram.org/bots/api) sebelum membuat payload besar. Server Telegram tetap validator terakhir.
 
 Error yang umum:
 
@@ -523,10 +514,10 @@ Error yang umum:
 
 #### Hasil live test dan batasan
 
-Pada 2026-09-28, smoke test live dengan bot yang diberikan pengguna berhasil untuk rich blocks, HTML, Markdown, custom emoji bergerak, draft teks/rich, multipart media, blok photo/audio/document/video/voice-note, collage/slideshow, live photo, GIF melalui `sendAnimation`, dan HTML media reference. Ephemeral `sendMessage`/`sendRichMessage` ditolak Telegram dengan `BOT_NOT_ADMIN`; paid media tidak dikirim karena dapat melibatkan Stars; callback tidak diklik; seluruh 193 endpoint tidak dijalankan live. Rincian hasil dan batas cakupan ada di [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md).
+Pada 2026-09-28, smoke test live dengan bot yang diberikan pengguna berhasil untuk rich blocks, HTML, Markdown, custom emoji bergerak, draft teks/rich, multipart media, blok photo/audio/document/video/voice-note, collage/slideshow, live photo, GIF melalui `sendAnimation`, dan HTML media reference. Ephemeral `sendMessage`/`sendRichMessage` ditolak Telegram dengan `BOT_NOT_ADMIN`; paid media tidak dikirim karena dapat melibatkan Stars; callback tidak diklik; seluruh 194 endpoint tidak dijalankan live. Rincian hasil dan batas cakupan ada di [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md).
 
 <a id="widget"></a>
-### 🧩 HTML Widget, kartu TON & share theme (Bot API 10.4)
+### HTML Widget, kartu TON & share theme (Bot API 10.4)
 
 Bot API 10.4 (9 November 2026) memungkinkan bot merender **HTML widget** di dalam bubble pesan, menerima query darinya, dan mengubah datanya tanpa mengirim ulang. Semua sudah tersambung di TeleBibz: registry, payload bertipe, helper Context, filter, dan `allowed_updates`.
 
@@ -565,7 +556,7 @@ await bot.api.sendSharedWidget({ chat_id: 123456789, widget_id: 'wid-1', caption
 Batas: HTML 1–32.768 byte (≤ 4.096 byte setelah kompresi zlib level maksimum), 5 query / 5 detik per pengguna, hanya private chat, tidak bisa diforward/dicopy. Panduan lengkap: [docs/guide/widgets.md](docs/guide/widgets.md).
 
 <a id="keyboard"></a>
-### 🔘 Keyboard & tombol
+### Keyboard & tombol
 
 ```js
 const { btn, url, webApp, copy, kb, InlineKeyboard, Keyboard } = require('@xbibzlibrary/telebibz');
@@ -585,7 +576,7 @@ bot.cmd('menu', (ctx) =>
 - Kelas fluent: `new InlineKeyboard().text(...).url(...).row().text(...).build()` dan `new Keyboard().text(...).requestContact(...).resized().build()` (reply keyboard asli).
 
 <a id="menu"></a>
-### 🍽️ Menu interaktif
+### Menu interaktif
 
 ```js
 const { Menu, MenuContainer } = require('@xbibzlibrary/telebibz');
@@ -607,7 +598,7 @@ Submenu menukar keyboard di tempat lewat `editMessageReplyMarkup`; tombol usang
 dijawab alert ramah, bukan crash.
 
 <a id="wizard"></a>
-### 🧙 Wizard — form percakapan, nol boilerplate
+### Wizard — form percakapan, nol boilerplate
 
 ```js
 bot.wizard('daftar', {
@@ -661,7 +652,7 @@ Tombol usang (diklik setelah wizard pindah/selesai) dijawab alert aman — bot
 tidak pernah crash. `parse`/`validate` juga berlaku untuk nilai tombol.
 
 <a id="inline"></a>
-### ❓ Mode inline
+### Mode inline
 
 ```js
 const { iq } = require('@xbibzlibrary/telebibz');
@@ -677,7 +668,7 @@ bot.inlineQuery(/kucing/i, async (ctx) => {
 Builder hasil: `iq.article/photo/gif/video/audio/location/sticker`.
 
 <a id="broadcast"></a>
-### 📣 Broadcast (aman rate-limit)
+### Broadcast (aman rate-limit)
 
 ```js
 const hasil = await bot.broadcast([111, 222, 333], 'Pengumuman!', { delay: 35 });
@@ -689,7 +680,7 @@ const hasil = await bot.broadcast([111, 222, 333], 'Pengumuman!', { delay: 35 })
 (≈28 pesan/detik, aman di bawah limit Telegram).
 
 <a id="file"></a>
-### 📎 File & media
+### File & media
 
 ```js
 const { InputFile, InputMediaBuilder } = require('@xbibzlibrary/telebibz');
@@ -712,7 +703,7 @@ dalam payload (media group, thumbnail, …). `api.downloadFile(file_id, dest)`
 juga bisa berdiri sendiri.
 
 <a id="ratelimit"></a>
-### 🛡️ Keandalan & rate limit
+### Keandalan & rate limit
 
 ```js
 const { autoRetry, throttler, limiter } = require('@xbibzlibrary/telebibz');
@@ -727,7 +718,7 @@ Long polling tahan banting secara default: konflik 409 retry tiap 5 detik
 detik, `stop()` keluar dengan bersih (`await bot.runPromise`).
 
 <a id="session"></a>
-### 🗃️ Session
+### Session
 
 ```js
 const { session } = require('@xbibzlibrary/telebibz');
@@ -746,7 +737,7 @@ bot.on(':text', (ctx) => { ctx.session.hitung++; });
 `ctx.session` selalu ada bahkan tanpa konfigurasi apa pun.
 
 <a id="error"></a>
-### 🇮🇩 Error yang bisa dibaca manusia
+### Error yang bisa dibaca manusia
 
 Setiap error dilaporkan dengan saran yang bisa ditindaklanjuti:
 
@@ -761,7 +752,7 @@ limit, callback basi, file kegedean, …). Override lewat
 `new TeleBibz(token, { onError: (err, ctx) => {} })`.
 
 <a id="webhook"></a>
-### 🕸️ Webhook & serverless
+### Webhook & serverless
 
 ```js
 const http = require('http');
@@ -778,7 +769,7 @@ Jangan lupa `await bot.init()` dulu kalau tidak memakai `launch()` (untuk
 mengambil info bot), dan pasang webhook via `bot.api.setWebhook({ url })`.
 
 <a id="proxy"></a>
-### 🔌 Transport proxy (VPS di balik proxy)
+### Transport proxy (VPS di balik proxy)
 
 ```js
 const { TeleBibz, createTransport } = require('@xbibzlibrary/telebibz');
@@ -791,7 +782,7 @@ const bot = new TeleBibz(token, {
 diarahkan ke Bot API server lokal.
 
 <a id="transformer"></a>
-### 🧪 Transformer (escape hatch)
+### Transformer (escape hatch)
 
 ```js
 bot.api.config.use(async (prev, method, payload) => {
@@ -799,109 +790,50 @@ bot.api.config.use(async (prev, method, payload) => {
   return prev(method, payload);
 });
 
-// metode apa pun, bahkan yang belum rilis (sihir Proxy):
-await bot.api.sendDiceCustom({ chat_id: 1, emoji: '🎲' });
+// Metode custom atau di luar registry memakai callApi secara eksplisit:
+await bot.api.callApi('sendDiceCustom', { chat_id: 1, emoji: '🎲' });
 ```
-
-<a id="analitik"></a>
-## 📈 Analitik & Statistik
-
-### 📊 Repo ini dalam angka
-
-| Metrik | Nilai |
-|---|---|
-| 📦 Modul sumber | **18 file** di `lib/` |
-| 📝 Total baris kode | **2.105** di `lib/` (tanpa build step) |
-| 🔌 Metode Bot API | **193 signature bertipe** lewat `api.callApi()` + dynamic Proxy |
-| ⌨️ Shortcut Context | **50+** (reply/edit/delete/admin/react…) |
-| 🧪 Test offline | **66/66 lulus**, termasuk transport HTTP lokal dan fitur Bot API 10.4 |
-| 🧩 Contoh siap jalan | **8** di `examples/` |
-| 📦 Dependency runtime | **4** — semuanya terpakai & ter-test |
-
-### ⬇️ Download & popularitas (live dari npm)
-
-[![per hari](https://img.shields.io/npm/dd/@xbibzlibrary/telebibz?style=flat-square&label=hari&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![per minggu](https://img.shields.io/npm/dw/@xbibzlibrary/telebibz?style=flat-square&label=minggu&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![per bulan](https://img.shields.io/npm/dm/@xbibzlibrary/telebibz?style=flat-square&label=bulan&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![total](https://img.shields.io/npm/dt/@xbibzlibrary/telebibz?style=flat-square&label=total&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-
-### 📏 Peta ukuran modul (baris kode)
-
-Angka berikut dihitung dari source terkini `lib/*.js`; ini informasi source, bukan ukuran bundle.
-
-```text
-context.js          250  accessor Context, reply, edit dan helper
-wizard.js           247  form terpandu, tombol, mode edit/delete
-telebibz.js         209  kelas bot, lifecycle dan dispatch update
-telegram-methods.js 192  registry runtime 193 nama metode Bot API
-composer.js         193  komposisi middleware dan filter
-rich.js             175  builder Rich Message, entity dan block
-api.js              168  adapter API, Proxy dan transformer
-net.js              115  transport HTTP dan multipart upload
-menus.js              90  Menu dan MenuContainer
-keyboard.js           83  builder keyboard dan fluent class
-ratelimit.js          74  retry, throttler dan limiter
-logger.js             68  log dan banner boot
-runner.js             54  polling dan retry
-file.js               48  File/InputFile dan media builder
-session.js            44  session storage swappable
-errors.js             35  terjemahan error
-broadcast.js          35  helper broadcast
-inline-query.js       33  pencocokan inline dan builder hasil
-```
-
-### 🗺️ Kesehatan repo
-
-<div align="center">
-
-[![kartu repo](https://github-readme-stats.vercel.app/api/pin/?username=XbibzOfficial777&repo=telebibz&show_owner=false)](https://github.com/XbibzOfficial777/telebibz)
-
-</div>
-
-<details>
-<summary>📅 Riwayat bintang (klik untuk buka)</summary>
-
-![Star History](https://api.star-history.com/svg?repos=XbibzOfficial777/telebibz&type=Date)
-
-</details>
 
 <a id="contoh"></a>
-## 🧩 Contoh Siap Jalan (`examples/`)
+## Contoh (`examples/`)
 
 | File | Isi |
 |---|---|
-| `01-quickstart.js` | bot jalan dalam 6 baris |
-| `02-menu-tombol.js` | keyboard berwarna + ikon animasi |
-| `03-wizard.js` | form pendaftaran + **tombol + mode edit** |
-| `04-broadcast.js` | blast admin |
+| `01-quickstart.js` | bot pertama, command, text handler |
+| `02-menu-tombol.js` | inline keyboard dan callback |
+| `03-wizard.js` | form pendaftaran, tombol pilihan, mode edit |
+| `04-broadcast.js` | broadcast admin dengan konfirmasi penerima |
 | `05-kirim-file.js` | foto & dokumen dari buffer |
 | `06-menu.js` | menu interaktif + submenu |
 | `07-inline-query.js` | mode inline dengan builder hasil |
-| `08-rich-message.js` | rich messages, live photo, draft, ephemeral, dan raw method API |
+| `08-rich-message.js` | rich message, draft, pesan ephemeral |
+| `09-widget.js` | HTML widget, widget query, edit data |
+| `10-bot-settings.js` | pengaturan Bot API 10.5, BotFullInfo, undangan owner |
 
 Jalankan dengan `BOT_TOKEN=123:abc node examples/01-quickstart.js`.
 
 <a id="test"></a>
-## 🔬 Test & Bukti Live
+## Pengujian
 
 ```bash
-npm test       # 66 test offline (mock + HTTP server lokal), tanpa token Telegram
+npm test       # 93 test offline (mock + HTTP server lokal), tanpa token Telegram
 npm run typecheck # cek declaration TypeScript + payload method-specific
 ```
 
-66 test otomatis dan `npm run typecheck` berjalan offline dengan mock tanpa token bot. Secara terpisah dilakukan live smoke test pada bot uji milik pengguna: rich blocks, HTML/Markdown, custom emoji bergerak, draft, blok media, collage/slideshow, live photo, dan referensi media multipart berhasil. Pengiriman ephemeral ditolak Telegram dengan `BOT_NOT_ADMIN`; paid media dan semua 193 endpoint tidak diuji live. Lihat [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) untuk matriks lengkap, batasan, serta hasil yang gagal.
+93 test otomatis dan `npm run typecheck` berjalan offline dengan mock tanpa token bot. Secara terpisah dilakukan live smoke test pada bot uji milik pengguna: rich blocks, HTML/Markdown, custom emoji bergerak, draft, blok media, collage/slideshow, live photo, dan referensi media multipart berhasil. Pengiriman ephemeral ditolak Telegram dengan `BOT_NOT_ADMIN`; paid media dan semua endpoint tidak diuji live. Lihat [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) untuk matriks lengkap, batasan, serta hasil yang gagal.
 
 Log debug: `DEBUG=telebibz:net,telebibz:ratelimit node botkamu.js`.
 
 <a id="struktur"></a>
-## 📂 Struktur Repo (18 modul JavaScript + tipe API vendored)
+## Struktur repository
 
 | File | Peran |
 |---|---|
 | `lib/net.js` | transport axios keep-alive + multipart `attach://` |
-| `lib/api.js` | metode Bot API + Proxy segala metode + transformer |
+| `lib/api.js` | metode Bot API, proxy metode terdaftar, transformer |
+| `lib/bot-settings.js` | validasi `setMySettings` dan helper tautan Bot API 10.5 |
 | `lib/rich.js` | entity Rich Message, builder block, helper draft-safe |
-| `lib/telegram-methods.js` | registry 193 nama metode Bot API |
+| `lib/telegram-methods.js` | registry 194 nama metode Bot API |
 | `lib/composer.js` | middleware, filter `on('message:photo')`, `errorBoundary` |
 | `lib/context.js` | objek ctx + 50-an pintasan reply/edit/delete/callback |
 | `lib/session.js` | sesi per user:chat (storage swappable) |
@@ -910,45 +842,33 @@ Log debug: `DEBUG=telebibz:net,telebibz:ratelimit node botkamu.js`.
 | `lib/menus.js` | menu interaktif `Menu`/`MenuContainer` |
 | `lib/keyboard.js` | builder tombol + kelas fluent `InlineKeyboard`/`Keyboard` |
 | `lib/ratelimit.js` | `autoRetry` 429 · antre `throttler` · `limiter` per-user |
-| `lib/broadcast.js` | blast aman rate-limit |
+| `lib/broadcast.js` | broadcast berpacing dengan hasil per penerima |
 | `lib/file.js` | `File`/`InputFile` (Buffer/path/stream) + `InputMediaBuilder` |
 | `lib/inline-query.js` | matcher query + builder hasil inline |
-| `lib/errors.js` | humanisasi error + saran |
+| `lib/errors.js` | error berbahasa sederhana + saran |
 | `lib/logger.js` | log berbingkai + banner boot |
 | `types/telegram-bot-api/` | tipe Bot API vendored (MIT), tanpa kode runtime |
 | `index.js` / `index.d.ts` | ekspor dan surface method/payload bertipe |
 
 <a id="changelog"></a>
-## 🕐 Changelog
+## Changelog
 
-- **Unreleased — Bot API 10.4** — rich message, emoji bergerak, draft, live photo, payload bertipe untuk 193 metode; 66 test offline dan live verification lebih luas. Detail: [`CHANGELOG.md`](CHANGELOG.md).
+- **3.3.0 — Bot API 10.5** — `setMySettings`, `BotFullInfo`, undangan owner, mode callback, blok kutipan yang dapat diperluas, penguatan logic, dan dokumentasi yang diperbarui. Detail: [`CHANGELOG.md`](CHANGELOG.md).
 - **3.1.0** — wizard: tombol pilihan (reply/inline), mode `edit`/`delete`, cleanup otomatis, helper programatis · test 24 → 30
-- **3.0.0** — parity grammY production-grade: axios keep-alive, transformer, menu, inline query, limiter
+- **3.0.0** — transport axios keep-alive, transformer, menu, inline query, limiter
 - **2.0.0** — engine ditulis ulang dari nol, transport multipart, webhook Node murni
 - **1.0.0** — recode arsitektur grammY
 
 > Detail lengkap di [`CHANGELOG.md`](CHANGELOG.md). Studi arsitektur mendalam: [`ANALISIS-telebibz.md`](ANALISIS-telebibz.md).
 
 <a id="publishing"></a>
-## 📦 Publikasi npm otomatis
+## Publikasi npm otomatis
 
 Workflow `.github/workflows/auto-publish.yml` menerbitkan saat ada push ke `main` (kecuali commit rilis yang memuat `[skip release]`) atau manual dari branch `main` lewat **Actions → Auto publish to npm → Run workflow** (workflow menolak dispatch dari branch lain). Sebelum mengaktifkannya, buat GitHub Actions Environment bernama `npm-release`, lalu tambahkan secret **`NPM_TOKEN`** yang berizin menerbitkan `@xbibzlibrary/telebibz`. Token tidak disimpan di repo.
 
 Workflow memilih patch berikutnya berdasarkan versi yang lebih tinggi antara repo dan versi terbaru npm; lalu menjalankan test runtime, typecheck TypeScript, pemeriksaan sintaks JS, simulasi paket, dan audit dependency produksi. Workflow mem-publish sebagai paket publik, commit bump `package.json`/lockfile, membuat tag anotasi `vX.Y.Z`, dan GitHub Release. Validasi yang gagal menghentikan workflow sebelum publish. Konfigurasi ditinjau secara lokal; verifikasi Actions nyata dan publish memerlukan akses repo dan secret tersebut.
 
 <a id="lisensi"></a>
-## 📄 Lisensi
+## Lisensi
 
 **MIT** © Xbibz Technology ID — arsitektur terinspirasi [grammY](https://grammy.dev) (MIT, lihat [`NOTICE.md`](NOTICE.md)).
-
----
-
-<div align="center">
-
-**Dibuat dengan ❤️ oleh Xbibz Technology ID**
-
-Kalau telebibz membantumu, bintang ⭐ repo ini sangat berarti.
-
-[![kunjungan repo](https://komarev.com/ghpvc/?username=XbibzOfficial777&repo=telebibz&style=flat-square&color=blueviolet&label=kunjungan+repo)](https://github.com/XbibzOfficial777/telebibz)
-
-</div>

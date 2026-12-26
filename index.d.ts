@@ -1,6 +1,8 @@
 // Public TypeScript surface for @xbibzlibrary/telebibz.
 import type { ApiMethods, Opts } from './types/telegram-bot-api/methods.js';
 import type { InputRichBlock, InputRichBlockButtons, InputRichMessage, InputRichMessageMedia, RichMessageButton, RichTextButton } from './types/telegram-bot-api/rich.js';
+import type { BotFullInfo, User } from './types/telegram-bot-api/manage.js';
+export type { BotFullInfo };
 export * as TelegramTypes from './types/telegram-bot-api/mod.js';
 export type * from './types/telegram-bot-api/rich.js';
 
@@ -29,6 +31,10 @@ export interface ApiClient {
   editMessageWidgetData(payload: TelegramMethodPayload<'editMessageWidgetData'>): Promise<TelegramMethodResult<'editMessageWidgetData'>>;
   editSharedWidgetData(payload: TelegramMethodPayload<'editSharedWidgetData'>): Promise<TelegramMethodResult<'editSharedWidgetData'>>;
   getChatShareThemeBackdrops(): Promise<TelegramMethodResult<'getChatShareThemeBackdrops'>>;
+  /** Ubah pengaturan bot dari kode (Bot API 10.5). Payload divalidasi di klien. */
+  setMySettings(settings: BotSettings): Promise<true>;
+  /** Info lengkap bot (BotFullInfo sejak Bot API 10.5). */
+  getMe(): Promise<BotFullInfo>;
   getUniqueGift(name: string): Promise<TelegramMethodResult<'getUniqueGift'>>;
   deleteBusinessAccountGift(businessConnectionId: string, ownedGiftId: string): Promise<TelegramMethodResult<'deleteBusinessAccountGift'>>;
   downloadFile(fileId: string, dest: DownloadDest, opts?: DownloadOptions): Promise<DownloadDest>;
@@ -42,13 +48,33 @@ export interface ApiClient {
 }
 
 export type Handler = (ctx: Context, next?: () => Promise<unknown>) => unknown;
+
+/** Pengaturan bot untuk setMySettings (Bot API 10.5). Field yang tidak ditetapkan tidak berubah. */
+export interface BotSettings {
+  supports_inline_queries?: boolean;
+  inline_query_placeholder?: string;
+  needs_inline_query_location?: boolean;
+  inline_feedback_share_denominator?: 0 | 1 | 10 | 100 | 1000;
+  can_join_groups?: boolean;
+  can_read_all_group_messages?: boolean;
+  can_connect_to_business?: boolean;
+  can_manage_bots?: boolean;
+  supports_guest_queries?: boolean;
+  supports_join_request_queries?: boolean;
+  has_topics_enabled?: boolean;
+  allows_users_to_create_topics?: boolean;
+  has_topic_sidebar?: boolean;
+  can_communicate_with_bots?: boolean;
+  /** "default" = callback selalu berisi message; "auto" = inline_message_id bila pesan tidak terakses; "inline" = selalu inline_message_id. */
+  callback_query_mode?: 'default' | 'auto' | 'inline';
+}
 export type WizardMode = 'send' | 'edit' | 'delete';
 export type WizardButton = string | { text: string; value?: unknown };
 export type Color = 'danger' | 'success' | 'primary';
 
 export interface WizardStep {
   key: string;
-  ask: string | ((ctx: Context) => string | Promise<string>);
+  ask: string | ((ctx: Context, progress: { step: number; total: number }) => string | Promise<string>);
   parse?: (text: unknown, ctx: Context) => unknown | Promise<unknown>;
   validate?: (value: unknown, ctx: Context) => string | null | Promise<string | null>;
   opts?: Record<string, unknown>;
@@ -63,6 +89,13 @@ export interface WizardDef {
   done: (answers: Record<string, unknown>, ctx: Context) => unknown;
   cancelWords?: string[];
   onCancel?: (ctx: Context) => unknown;
+  /** Teks bawaan wizard; placeholder progres {step}/{total} tersedia pada ask string. */
+  messages?: {
+    cancelled?: string;
+    staleButton?: string;
+    onlyButtons?: string;
+    nonText?: string;
+  };
   mode?: WizardMode;
   cleanup?: boolean;
   removeKeyboard?: boolean;
@@ -114,7 +147,7 @@ export class Context {
   constructor(update: any, api: any, me?: any);
   update: any;
   api: ApiClient;
-  me?: any;
+  me?: BotFullInfo;
   msg?: any;
   chat?: any;
   from?: any;
@@ -173,8 +206,12 @@ export class Context {
   replyWithSharedWidget(widgetId: string, extra?: object): Promise<any>;
   answerWidgetQuery(data?: string): Promise<any>;
   editWidgetData(extra?: object): Promise<any>;
-  /** Ephemeral reply ke callback query tanpa receiver_user_id (Bot API 10.4). */
+  /** Ephemeral reply ke callback query tanpa receiver_user_id (Bot API 10.4). Bekerja juga saat callback tanpa message (callback_query_mode inline, 10.5). */
   replyEphemeralToCallback(text: string, extra?: object): Promise<any>;
+  /** Service message write_access_allowed pada pesan ini, bila ada. */
+  writeAccessAllowed?: { from_request?: boolean; web_app_name?: string; from_attachment_menu?: boolean; inviter?: User };
+  /** Owner yang mengundang user ini ke chat privat bot (Bot API 10.5), bila ada. */
+  inviter?: User;
   getFile(): Promise<any>;
   downloadFile(dest: DownloadDest, opts?: DownloadOptions): Promise<DownloadDest>;
   [key: string]: any;
@@ -201,7 +238,7 @@ export class BotError extends Error { error: unknown; ctx: Context; }
 export class TeleBibz {
   constructor(token: string, opts?: TeleBibzOptions);
   api: ApiClient;
-  botInfo?: any;
+  botInfo?: BotFullInfo;
   use(...middleware: Array<Handler | Composer>): this;
   cmd(names: string | string[], ...middleware: Handler[]): this;
   hears(match: string | RegExp, ...middleware: Handler[]): this;
@@ -222,7 +259,11 @@ export class TeleBibz {
   wizardEdit(ctx: Context, text: string, extra?: object): Promise<unknown>;
   wizardDelete(ctx: Context): Promise<boolean>;
   broadcast(ids: Array<number | string>, message: any, opts?: { delay?: number }): Promise<{ terkirim: number; gagal: number; errors: Array<{ chatId: any; pesan: string }> }>;
-  init(): Promise<any>;
+  /** Ubah pengaturan bot dari kode (Bot API 10.5); botInfo lokal ikut diperbarui. */
+  setMySettings(settings: BotSettings): Promise<true>;
+  /** Tautan undangan owner https://t.me/botinvite/<username> (Bot API 10.5). Butuh init() dulu. */
+  inviteLink(): string;
+  init(): Promise<BotFullInfo>;
   launch(opts?: Record<string, unknown>): Promise<this>;
   handleUpdate(update: any): Promise<void>;
   webhook(opts?: WebhookOptions): (req: any, res: any) => Promise<void>;
@@ -278,13 +319,14 @@ export class Keyboard {
   build(): any;
 }
 
+export type MenuLabel = string | ((ctx: Context) => string | Promise<string>);
 export class Menu extends Composer {
-  constructor(id: string);
-  text(label: string, handler?: Handler): this;
-  url(label: string, link: string, opts?: object): this;
-  webApp(label: string, link: string): this;
-  submenu(label: string, targetId: string): this;
-  back(label?: string, parentId?: string): this;
+  constructor(id: string, opts?: { staleText?: string });
+  text(label: MenuLabel, handler?: Handler): this;
+  url(label: MenuLabel, link: string, opts?: object): this;
+  webApp(label: MenuLabel, link: string): this;
+  submenu(label: MenuLabel, targetId: string): this;
+  back(label?: MenuLabel, parentId?: string): this;
   row(): this;
   render(ctx: Context): Promise<any>;
 }
@@ -339,6 +381,12 @@ export const rich: {
   [builder: string]: (...args: any[]) => any;
 };
 export function inputRichMessage(content: Partial<InputRichMessage<TelegramFileInput>>, options?: Partial<InputRichMessage<TelegramFileInput>>): InputRichMessage<TelegramFileInput>;
+/** Validasi payload setMySettings; melempar TypeError/RangeError bila tidak valid. */
+export function normalizeBotSettings(settings: BotSettings): BotSettings;
+/** Tautan undangan owner (Bot API 10.5). */
+export function botInviteLink(username: string): string;
+/** Tautan topik di chat privat dengan bot (Bot API 10.4). */
+export function privateTopicLink(username: string, messageThreadId: number): string;
 
 export function makeApi(token: string, transport?: TeleBibzOptions['transport'], transportOpts?: TeleBibzOptions): ApiClient;
 export function createTransport(token: string, opts?: { apiRoot?: string; proxy?: string; timeoutMs?: number; headers?: Record<string, string> }): TeleBibzOptions['transport'];

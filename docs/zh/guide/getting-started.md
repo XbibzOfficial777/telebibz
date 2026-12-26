@@ -5,7 +5,7 @@ description: 安装 TeleBibz 并运行第一个 Telegram 机器人。
 
 # 快速开始
 
-本指南将创建一个能回复 `/start` 和问候文本的机器人。你需要 Node.js **18 或更高版本**、npm，以及从 [@BotFather](https://t.me/BotFather) 获取的机器人令牌。
+本指南将创建一个能回复 `/start` 和问候文本的机器人。你需要 Node.js **20 或更高版本**、npm，以及从 [@BotFather](https://t.me/BotFather) 获取的机器人令牌。
 
 ## 1. 创建机器人并获取令牌
 

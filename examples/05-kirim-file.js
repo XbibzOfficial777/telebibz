@@ -1,4 +1,4 @@
-// examples/05-kirim-file.js — kirim foto dari URL & dokumen dari Buffer.
+// examples/05-kirim-file.js — kirim foto dari URL dan dokumen dari Buffer.
 'use strict';
 
 const { TeleBibz, InputFile } = require('..');
@@ -6,14 +6,15 @@ const { TeleBibz, InputFile } = require('..');
 const bot = new TeleBibz(process.env.BOT_TOKEN);
 
 bot.cmd('kucing', async (ctx) => {
-  const r = await fetch('https://cataas.com/cat');
-  const buf = Buffer.from(await r.arrayBuffer());
-  await ctx.replyWithPhoto(new InputFile(buf, 'kucing.jpg'), { caption: 'Meong 🐱' });
+  const response = await fetch('https://cataas.com/cat');
+  if (!response.ok) return ctx.reply('Foto tidak bisa diambil saat ini. Coba lagi nanti.');
+  const buffer = Buffer.from(await response.arrayBuffer());
+  return ctx.replyWithPhoto(new InputFile(buffer, 'kucing.jpg'), { caption: 'Foto kucing untukmu.' });
 });
 
-bot.cmd('laporan', async (ctx) => {
-  const data = Buffer.from(`Laporan ${new Date().toISOString()}\nHalo dunia!`);
-  await ctx.replyWithDocument(new InputFile(data, 'laporan.txt'));
+bot.cmd('laporan', (ctx) => {
+  const data = Buffer.from(`Laporan ${new Date().toISOString()}\nSemua layanan berjalan.`);
+  return ctx.replyWithDocument(new InputFile(data, 'laporan.txt'));
 });
 
 bot.launch();

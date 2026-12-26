@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 
 type Locale = 'id' | 'en' | 'zh'
-type FlowKind = 'whatsbibz' | 'telebibz'
+type FlowKind = 'telebibz'
 type Tone = 'teal' | 'blue' | 'violet' | 'amber' | 'green' | 'slate' | 'rose'
 type Localized = Record<Locale, string>
 type FlowNode = {
@@ -47,13 +47,13 @@ type UiCopy = {
 
 const props = withDefaults(defineProps<{ flow: FlowKind; locale?: Locale }>(), { locale: 'id' })
 const locale = computed(() => props.locale)
-const NODE_WIDTH = 210
-const NODE_HEIGHT = 90
+const NODE_WIDTH = 168
+const NODE_HEIGHT = 82
 
 const ui: Record<Locale, UiCopy> = {
   id: {
     interactive: 'Peta alur interaktif',
-    hint: 'Seret kartu untuk mengatur ulang. Seret area kosong untuk menggeser kanvas; gunakan roda mouse atau kontrol zoom untuk memperbesar.',
+    hint: 'Pilih langkah untuk melihat penjelasannya. Seret untuk mengatur posisi; Ctrl + roda mouse untuk zoom.',
     controls: 'Kontrol kanvas',
     zoomIn: 'Perbesar diagram',
     zoomOut: 'Perkecil diagram',
@@ -65,7 +65,7 @@ const ui: Record<Locale, UiCopy> = {
   },
   en: {
     interactive: 'Interactive workflow map',
-    hint: 'Drag a card to rearrange it. Drag empty space to pan; use the mouse wheel or zoom controls to scale the canvas.',
+    hint: 'Select a step to read its explanation. Drag to rearrange; Ctrl + mouse wheel zooms.',
     controls: 'Canvas controls',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
@@ -77,7 +77,7 @@ const ui: Record<Locale, UiCopy> = {
   },
   zh: {
     interactive: '交互式流程图',
-    hint: '拖动卡片可重新排列；拖动空白处可平移画布；使用鼠标滚轮或缩放按钮调整大小。',
+    hint: '选择步骤查看说明。拖动可调整位置；Ctrl + 鼠标滚轮缩放。',
     controls: '画布控件',
     zoomIn: '放大流程图',
     zoomOut: '缩小流程图',
@@ -91,110 +91,6 @@ const ui: Record<Locale, UiCopy> = {
 const copy = computed(() => ui[locale.value])
 
 const flows: Record<FlowKind, FlowDefinition> = {
-  whatsbibz: {
-    title: {
-      id: 'Siklus hidup client WhatsBibz',
-      en: 'WhatsBibz client lifecycle',
-      zh: 'WhatsBibz 客户端生命周期',
-    },
-    summary: {
-      id: 'Dari inisialisasi hingga pairing, reconnect, dan pemulihan sesi.',
-      en: 'From client initialization through pairing, reconnects, and session recovery.',
-      zh: '从客户端初始化到配对、重连和会话恢复。',
-    },
-    nodes: [
-      {
-        id: 'client', x: 145, y: 150, tone: 'teal',
-        title: { id: 'Inisialisasi client', en: 'Initialize client', zh: '初始化客户端' },
-        subtitle: { id: 'createBibzWhats(options)', en: 'createBibzWhats(options)', zh: 'createBibzWhats(options)' },
-        detail: {
-          id: 'Wrapper menggabungkan opsi, menyiapkan controller pairing, dan mengelola lifecycle client.',
-          en: 'The wrapper merges options, prepares pairing control, and owns the client lifecycle.',
-          zh: 'Wrapper 合并配置、准备配对控制器并管理客户端生命周期。',
-        },
-      },
-      {
-        id: 'auth', x: 400, y: 150, tone: 'blue',
-        title: { id: 'Auth & identitas', en: 'Auth & identity', zh: '认证与设备身份' },
-        subtitle: { id: 'authDir + identity.json', en: 'authDir + identity.json', zh: 'authDir + identity.json' },
-        detail: {
-          id: 'Credentials dan identitas stabil dimuat. Mode auto atau identitas eksplisit menentukan profil perangkat.',
-          en: 'Credentials and the stable device identity are loaded. Auto mode or an explicit identity selects the device profile.',
-          zh: '加载凭据与稳定设备身份；自动模式或显式配置决定设备资料。',
-        },
-      },
-      {
-        id: 'socket', x: 655, y: 150, tone: 'violet',
-        title: { id: 'Buat socket', en: 'Create socket', zh: '创建 Socket' },
-        subtitle: { id: 'makeWASocket(...)', en: 'makeWASocket(...)', zh: 'makeWASocket(...)' },
-        detail: {
-          id: 'Socket baru mengamati connection.update dan creds.update. Reconnect memakai socket baru.',
-          en: 'A new socket observes connection.update and creds.update. A reconnect uses a replacement socket.',
-          zh: '新 Socket 监听 connection.update 和 creds.update；重连时会创建替代 Socket。',
-        },
-      },
-      {
-        id: 'pairing', x: 910, y: 150, tone: 'amber',
-        title: { id: 'Tautkan perangkat', en: 'Link device', zh: '关联设备' },
-        subtitle: { id: 'QR atau pairing code', en: 'QR or pairing code', zh: '二维码或配对码' },
-        detail: {
-          id: 'Pairing berlangsung asynchronous. Isi phone untuk kode; tanpa phone, tangani QR.',
-          en: 'Pairing is asynchronous. Set phone for a code; without phone, handle the QR event.',
-          zh: '配对是异步流程。设置 phone 获取配对码；否则处理 QR 事件。',
-        },
-      },
-      {
-        id: 'ready', x: 910, y: 420, tone: 'green',
-        title: { id: 'Socket siap', en: 'Socket ready', zh: 'Socket 就绪' },
-        subtitle: { id: 'ready(sock)', en: 'ready(sock)', zh: 'ready(sock)' },
-        detail: {
-          id: 'Pasang listener sock.ev pada setiap event ready karena reconnect menghasilkan event emitter baru.',
-          en: 'Attach sock.ev listeners on every ready event because reconnects create a new event emitter.',
-          zh: '每次 ready 都要绑定 sock.ev 监听器，因为重连会产生新的事件发射器。',
-        },
-      },
-      {
-        id: 'close', x: 655, y: 420, tone: 'slate',
-        title: { id: 'Koneksi ditutup', en: 'Connection closed', zh: '连接已关闭' },
-        subtitle: { id: 'connection.update', en: 'connection.update', zh: 'connection.update' },
-        detail: {
-          id: 'Wrapper mengklasifikasikan alasan disconnect. Status 515 dapat menjadi restart normal setelah pairing.',
-          en: 'The wrapper classifies the disconnect reason. Status 515 can be a normal restart after pairing.',
-          zh: 'Wrapper 会分类断开原因；配对后的 515 可能是正常重启。',
-        },
-      },
-      {
-        id: 'retry', x: 400, y: 420, tone: 'blue',
-        title: { id: 'Reconnect terukur', en: 'Bounded reconnect', zh: '受控重连' },
-        subtitle: { id: 'back-off + batas percobaan', en: 'back-off + attempt limit', zh: '退避 + 尝试次数上限' },
-        detail: {
-          id: 'Gangguan yang dapat dicoba ulang memakai jeda bertahap. Controller kemudian membuat socket baru.',
-          en: 'Retryable failures use bounded back-off. The controller then creates a fresh socket.',
-          zh: '可重试故障使用有上限的退避策略，随后控制器会创建新 Socket。',
-        },
-      },
-      {
-        id: 'operator', x: 655, y: 555, tone: 'rose',
-        title: { id: 'Perlu tindakan operator', en: 'Operator action', zh: '需要运维人员处理' },
-        subtitle: { id: 'session-wiped / give-up', en: 'session-wiped / give-up', zh: 'session-wiped / give-up' },
-        detail: {
-          id: 'Jika percobaan habis atau sesi tidak valid, periksa log tersanitasi dan lakukan pairing ulang bila perlu.',
-          en: 'When attempts are exhausted or auth is invalid, inspect sanitized logs and relink the device if needed.',
-          zh: '尝试次数耗尽或认证无效时，请检查已脱敏日志，并在必要时重新配对。',
-        },
-      },
-    ],
-    edges: [
-      { from: 'client', to: 'auth', label: { id: 'opsi', en: 'options', zh: '配置' } },
-      { from: 'auth', to: 'socket', label: { id: 'muat state', en: 'load state', zh: '加载状态' } },
-      { from: 'socket', to: 'pairing', label: { id: 'connect', en: 'connect', zh: '连接' } },
-      { from: 'pairing', to: 'ready', label: { id: 'tertaut', en: 'linked', zh: '已关联' } },
-      { from: 'ready', to: 'close' },
-      { from: 'close', to: 'retry', label: { id: 'retryable', en: 'retryable', zh: '可重试' } },
-      { from: 'retry', to: 'socket', label: { id: 'socket baru', en: 'new socket', zh: '新 Socket' } },
-      { from: 'close', to: 'operator', label: { id: 'batas / auth', en: 'limit / auth', zh: '上限 / 认证' }, labelDx: 34, labelDy: 0 },
-    ],
-  },
   telebibz: {
     title: {
       id: 'Siklus pemrosesan update TeleBibz',
@@ -208,7 +104,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
     },
     nodes: [
       {
-        id: 'update', x: 145, y: 150, tone: 'teal',
+        id: 'update', x: 95, y: 105, tone: 'teal',
         title: { id: 'Telegram update', en: 'Telegram update', zh: 'Telegram 更新' },
         subtitle: { id: 'pesan / callback / query', en: 'message / callback / query', zh: '消息 / 回调 / 查询' },
         detail: {
@@ -218,7 +114,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'transport', x: 400, y: 150, tone: 'blue',
+        id: 'transport', x: 285, y: 105, tone: 'blue',
         title: { id: 'Transport', en: 'Transport', zh: '传输层' },
         subtitle: { id: 'polling / webhook', en: 'polling / webhook', zh: '轮询 / Webhook' },
         detail: {
@@ -228,7 +124,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'context', x: 655, y: 150, tone: 'violet',
+        id: 'context', x: 475, y: 105, tone: 'violet',
         title: { id: 'Buat Context', en: 'Create Context', zh: '创建 Context' },
         subtitle: { id: 'update + api + botInfo', en: 'update + api + botInfo', zh: 'update + api + botInfo' },
         detail: {
@@ -238,9 +134,9 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'middleware', x: 910, y: 150, tone: 'amber',
+        id: 'middleware', x: 665, y: 105, tone: 'amber',
         title: { id: 'Middleware pipeline', en: 'Middleware pipeline', zh: '中间件管线' },
-        subtitle: { id: 'session, wizard, error boundary', en: 'session, wizard, error boundary', zh: 'session、wizard、error boundary' },
+        subtitle: { id: 'session · wizard · error', en: 'session · wizard · errors', zh: 'session · wizard · 错误' },
         detail: {
           id: 'Middleware berjalan sesuai urutan pendaftaran. next() meneruskan update; error boundary meneruskan error ke onError.',
           en: 'Middleware runs in registration order. next() continues the update; the error boundary forwards failures to onError.',
@@ -248,7 +144,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'handler', x: 910, y: 420, tone: 'green',
+        id: 'handler', x: 665, y: 300, tone: 'green',
         title: { id: 'Handler cocok', en: 'Matching handler', zh: '匹配的处理器' },
         subtitle: { id: 'cmd / hears / on / action', en: 'cmd / hears / on / action', zh: 'cmd / hears / on / action' },
         detail: {
@@ -258,7 +154,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'api', x: 655, y: 420, tone: 'blue',
+        id: 'api', x: 475, y: 300, tone: 'blue',
         title: { id: 'Panggilan Bot API', en: 'Bot API call', zh: '调用 Bot API' },
         subtitle: { id: 'ctx.reply() / ctx.api.*', en: 'ctx.reply() / ctx.api.*', zh: 'ctx.reply() / ctx.api.*' },
         detail: {
@@ -268,7 +164,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'telegram', x: 400, y: 420, tone: 'slate',
+        id: 'telegram', x: 285, y: 300, tone: 'slate',
         title: { id: 'Respons Telegram', en: 'Telegram response', zh: 'Telegram 响应' },
         subtitle: { id: 'result atau ApiError', en: 'result or ApiError', zh: 'result 或 ApiError' },
         detail: {
@@ -278,7 +174,7 @@ const flows: Record<FlowKind, FlowDefinition> = {
         },
       },
       {
-        id: 'error', x: 910, y: 555, tone: 'rose',
+        id: 'error', x: 665, y: 475, tone: 'rose',
         title: { id: 'Error handler', en: 'Error handler', zh: '错误处理器' },
         subtitle: { id: 'onError / reporter', en: 'onError / reporter', zh: 'onError / reporter' },
         detail: {
@@ -404,8 +300,8 @@ function moveGesture(event: PointerEvent) {
   }
   const node = findNode(gesture.id)
   if (!node) return
-  node.x = Math.max(110, Math.min(990, gesture.originX + (point.x - gesture.pointerX) / viewport.value.scale))
-  node.y = Math.max(60, Math.min(575, gesture.originY + (point.y - gesture.pointerY) / viewport.value.scale))
+  node.x = Math.max(90, Math.min(670, gesture.originX + (point.x - gesture.pointerX) / viewport.value.scale))
+  node.y = Math.max(55, Math.min(505, gesture.originY + (point.y - gesture.pointerY) / viewport.value.scale))
 }
 function endGesture() {
   gesture = null
@@ -422,9 +318,11 @@ function zoomAt(point: { x: number; y: number }, factor: number) {
   }
 }
 function zoomBy(factor: number) {
-  zoomAt({ x: 550, y: 310 }, factor)
+  zoomAt({ x: 380, y: 280 }, factor)
 }
 function onWheel(event: WheelEvent) {
+  // Roda mouse biasa tetap menggulir halaman. Zoom hanya dengan Ctrl/Cmd.
+  if (!event.ctrlKey && !event.metaKey) return
   event.preventDefault()
   zoomAt(localPoint(event), event.deltaY < 0 ? 1.1 : 1 / 1.1)
 }
@@ -462,7 +360,7 @@ function chooseNode(node: FlowNode) {
       <svg
         ref="svg"
         class="wf-svg"
-        viewBox="0 0 1100 620"
+        viewBox="0 0 760 560"
         role="group"
         :aria-label="copy.canvas"
         @pointerdown="startPan"
@@ -479,12 +377,12 @@ function chooseNode(node: FlowNode) {
         <g :transform="`translate(${viewport.x} ${viewport.y}) scale(${viewport.scale})`">
           <g class="wf-edges" aria-hidden="true">
             <g v-for="(edge, index) in definition.edges" :key="`${edge.from}-${edge.to}-${index}`">
-              <path class="wf-edge" :d="edgePath(edge)" marker-end="url(#workflow-arrowhead)" />
+              <path class="wf-edge" pathLength="1" :d="edgePath(edge)" marker-end="url(#workflow-arrowhead)" />
               <text v-if="edge.label" class="wf-edge-label" text-anchor="middle" :x="edgeLabelPosition(edge).x" :y="edgeLabelPosition(edge).y">{{ text(edge.label) }}</text>
             </g>
           </g>
           <g
-            v-for="node in nodes"
+            v-for="(node, index) in nodes"
             :key="node.id"
             class="wf-node"
             :class="[`wf-node--${node.tone}`, { 'is-active': selectedId === node.id }]"
@@ -492,6 +390,7 @@ function chooseNode(node: FlowNode) {
             tabindex="0"
             :aria-label="`${text(node.title)}. ${text(node.subtitle)}`"
             :aria-pressed="selectedId === node.id"
+            :style="{ '--i': index }"
             @pointerdown.stop="startNodeDrag($event, node)"
             @click.stop="chooseNode(node)"
             @keydown.enter.prevent="chooseNode(node)"
@@ -519,20 +418,20 @@ function chooseNode(node: FlowNode) {
 
 <style scoped>
 .wf-shell {
-  --wf-panel: #f8fafc;
+  --wf-panel: #f4f7f5;
   --wf-card: #ffffff;
-  --wf-border: #dbe4ec;
-  --wf-text: #172b3a;
-  --wf-muted: #647687;
-  --wf-line: #93a4b5;
-  --wf-focus: #13786c;
+  --wf-border: #d7e0da;
+  --wf-text: #1c2a26;
+  --wf-muted: #5b6b7a;
+  --wf-line: #8ba39a;
+  --wf-focus: #45665e;
   margin: 1.5rem 0 2rem;
   overflow: hidden;
   border: 1px solid var(--wf-border);
   border-radius: 20px;
   background: var(--wf-panel);
   color: var(--wf-text);
-  box-shadow: 0 18px 48px rgba(16, 42, 57, .07);
+  box-shadow: 0 14px 36px rgba(19, 52, 39, .06);
 }
 .wf-header {
   display: flex;
@@ -545,7 +444,7 @@ function chooseNode(node: FlowNode) {
 .wf-eyebrow {
   display: inline-block;
   margin-bottom: .35rem;
-  color: #14786c;
+  color: #45665e;
   font-size: .7rem;
   font-weight: 750;
   letter-spacing: .12em;
@@ -572,8 +471,8 @@ function chooseNode(node: FlowNode) {
 }
 .wf-toolbar button {
   display: inline-flex;
-  min-width: 36px;
-  height: 36px;
+  min-width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
   gap: .38rem;
@@ -585,9 +484,9 @@ function chooseNode(node: FlowNode) {
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease, transform .15s ease;
 }
-.wf-toolbar button:hover { border-color: #80aaa5; background: #eff8f6; }
+.wf-toolbar button:hover { border-color: #68847d; background: #eef3f0; }
 .wf-toolbar button:active { transform: translateY(1px); }
-.wf-toolbar button:focus-visible { outline: 3px solid rgba(19,120,108,.28); outline-offset: 2px; }
+.wf-toolbar button:focus-visible { outline: 3px solid rgba(69,102,94,.3); outline-offset: 2px; }
 .wf-toolbar svg {
   width: 17px;
   height: 17px;
@@ -606,17 +505,18 @@ function chooseNode(node: FlowNode) {
   border: 1px solid var(--wf-border);
   border-radius: 15px;
   background-color: var(--wf-card);
-  background-image: radial-gradient(#c9d5df 1px, transparent 1px);
+  background-image: radial-gradient(#c8d5cd 1px, transparent 1px);
   background-position: 9px 9px;
   background-size: 19px 19px;
-  scrollbar-color: #aab8c5 transparent;
+  scrollbar-color: #a7bab0 transparent;
 }
 .wf-svg {
   display: block;
   width: 100%;
-  min-width: 900px;
-  height: 520px;
-  touch-action: none;
+  min-width: 640px;
+  height: auto;
+  aspect-ratio: 760 / 560;
+  touch-action: pan-y;
   user-select: none;
   cursor: grab;
 }
@@ -638,30 +538,29 @@ function chooseNode(node: FlowNode) {
   fill: var(--wf-card);
   stroke: var(--wf-border);
   stroke-width: 1.6;
-  filter: drop-shadow(0 5px 8px rgba(20, 40, 55, .08));
-  transition: stroke .15s ease, filter .15s ease;
+  transition: stroke .15s ease;
   vector-effect: non-scaling-stroke;
 }
 .wf-node:hover .wf-node-card,
-.wf-node:focus-visible .wf-node-card { stroke: #8aa9a7; }
-.wf-node.is-active .wf-node-card { stroke: var(--wf-focus); stroke-width: 2.5; filter: drop-shadow(0 7px 12px rgba(19, 120, 108, .18)); }
+.wf-node:focus-visible .wf-node-card { stroke: var(--wf-focus); }
+.wf-node.is-active .wf-node-card { stroke: var(--wf-focus); stroke-width: 2.5; }
 .wf-node-accent { fill: currentColor; }
-.wf-node--teal { color: #13786c; }
-.wf-node--blue { color: #3975c5; }
-.wf-node--violet { color: #7660bd; }
-.wf-node--amber { color: #bb7a21; }
-.wf-node--green { color: #25845d; }
-.wf-node--slate { color: #607385; }
-.wf-node--rose { color: #c04e62; }
-.wf-node-title { fill: var(--wf-text); font-size: 15px; font-weight: 720; pointer-events: none; }
-.wf-node-subtitle { fill: var(--wf-muted); font-size: 11.5px; font-weight: 550; pointer-events: none; }
+.wf-node--teal { color: #45665e; }
+.wf-node--blue { color: #5d7f76; }
+.wf-node--violet { color: #68847d; }
+.wf-node--amber { color: #8a9a8e; }
+.wf-node--green { color: #3f6b57; }
+.wf-node--slate { color: #718078; }
+.wf-node--rose { color: #b7794c; }
+.wf-node-title { fill: var(--wf-text); font-size: 14px; font-weight: 720; pointer-events: none; }
+.wf-node-subtitle { fill: var(--wf-muted); font-size: 10.5px; font-weight: 550; pointer-events: none; }
 .wf-footer {
   display: grid;
   grid-template-columns: minmax(100px, 150px) 1fr;
   gap: .35rem 1rem;
   padding: .9rem 1.25rem 1.05rem;
 }
-.wf-selected-label { color: #14786c; font-size: .7rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.wf-selected-label { color: #45665e; font-size: .7rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
 .wf-selected-copy { display: flex; flex-direction: column; gap: .15rem; font-size: .86rem; line-height: 1.5; }
 .wf-selected-copy strong { color: var(--wf-text); font-weight: 700; }
 .wf-selected-copy span, .wf-empty { color: var(--wf-muted); }
@@ -669,24 +568,36 @@ function chooseNode(node: FlowNode) {
 @media (max-width: 760px) {
   .wf-header { flex-direction: column; }
   .wf-toolbar { align-self: flex-end; }
-  .wf-svg { min-width: 840px; height: 470px; }
+  .wf-svg { min-width: 620px; }
   .wf-footer { grid-template-columns: 1fr; gap: .3rem; }
+}
+/* Masuk sekali saat diagram terlihat: node berurutan, garis tergambar. */
+@keyframes wf-node-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wf-edge-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.wf-shell.is-in .wf-node {
+  animation: wf-node-in 420ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.wf-shell.is-in .wf-edge {
+  stroke-dasharray: 1;
+  animation: wf-edge-in 650ms ease-out both;
 }
 @media (prefers-reduced-motion: reduce) {
   .wf-toolbar button, .wf-node-card { transition: none; }
+  .wf-shell.is-in .wf-node, .wf-shell.is-in .wf-edge { animation: none; }
 }
 :global(.dark) .wf-shell {
-  --wf-panel: #101a24;
-  --wf-card: #14212d;
-  --wf-border: #2c3d4d;
-  --wf-text: #e7eef4;
-  --wf-muted: #a2b2c0;
-  --wf-line: #647789;
-  --wf-focus: #55c2ae;
+  --wf-panel: #111a17;
+  --wf-card: #16211d;
+  --wf-border: #2d3d36;
+  --wf-text: #e8efeb;
+  --wf-muted: #a9bab2;
+  --wf-line: #71867d;
+  --wf-focus: #9fc4b8;
   box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
 }
-:global(.dark) .wf-toolbar button:hover { background: #1b3436; border-color: #4b8b83; }
+:global(.dark) .wf-toolbar button:hover { background: #1d2c27; border-color: #68847d; }
 :global(.dark) .wf-viewport {
-  background-image: radial-gradient(#3b4b59 1px, transparent 1px);
+  background-image: radial-gradient(#35473f 1px, transparent 1px);
 }
 </style>

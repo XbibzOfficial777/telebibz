@@ -1,75 +1,45 @@
 <div align="center">
 
-[🇬🇧 **English**](README.md) · [🇮 **Indonesia**](README.id.md)
+[English](README.md) · [Bahasa Indonesia](README.id.md)
 
 <br>
 
-<a href="https://www.npmjs.com/package/@xbibzlibrary/telebibz" title="Open telebibz on npm">
-  <img src="https://raw.githubusercontent.com/XbibzOfficial777/telebibz/refs/heads/main/assets/telebibz-logo.png" alt="telebibz — Telegram Bot Library" width="560">
+<a href="https://www.npmjs.com/package/@xbibzlibrary/telebibz" title="Open TeleBibz on npm">
+  <img src="https://raw.githubusercontent.com/XbibzOfficial777/telebibz/main/assets/telebibz-logo.png" alt="TeleBibz" width="560">
 </a>
 
-<br><br>
+**Telegram Bot API library for Node.js 20+.**<br>
+Handlers, middleware, wizards, menus, sessions, and all 194 typed Bot API 10.5 methods in one package.
 
-**The easiest Telegram bot library for Node.js — full feature set on par with grammY.**<br>
-A standalone recode of [grammY](https://grammy.dev)'s elegant architecture, with production
-dependencies that are *actually used*, and an Indonesia-first community.
-
-<br>
-
-[![npm version](https://img.shields.io/npm/v/@xbibzlibrary/telebibz?style=for-the-badge&logo=npm&logoColor=white&color=CB3837&label=telebibz)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![downloads](https://img.shields.io/npm/dm/@xbibzlibrary/telebibz?style=for-the-badge&logo=npm&logoColor=white&color=green&label=downloads%2Fmonth)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![node](https://img.shields.io/node/v/@xbibzlibrary/telebibz?style=for-the-badge&logo=node.js&logoColor=white&color=339933&label=node)](https://nodejs.org)
-[![tests](https://img.shields.io/badge/tests-66%2F66%20passing-brightgreen?style=for-the-badge&logo=checkmarx&logoColor=white)](#-testing--live-proof)
-[![size](https://img.shields.io/badge/code-2.1k%20lines-orange?style=for-the-badge&logo=codeigniter&logoColor=white)](#-analytics--statistics)
-[![license](https://img.shields.io/npm/l/@xbibzlibrary/telebibz?style=for-the-badge&color=blue)](LICENSE)
-[![views](https://komarev.com/ghpvc/?username=XbibzOfficial777&repo=telebibz&style=for-the-badge&color=blueviolet&label=repo+views)](https://github.com/XbibzOfficial777/telebibz)
-
-<br>
-
-`Xbibz Technology ID`
+[![npm version](https://img.shields.io/npm/v/@xbibzlibrary/telebibz?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
+[![node](https://img.shields.io/node/v/@xbibzlibrary/telebibz?style=flat-square&logo=node.js&logoColor=white&color=339933)](https://nodejs.org)
+[![license](https://img.shields.io/npm/l/@xbibzlibrary/telebibz?style=flat-square&color=45665e)](LICENSE)
 
 </div>
 
 ---
 
-## 📑 Table of Contents
-
-| | | |
-|---|---|---|
-| ⚡ [Why telebibz?](#why) | 📊 [Feature matrix vs grammY](#matrix) | 📥 [Installation & requirements](#install) |
-| 🚀 [Quick start](#quickstart) | 🧠 [How it works (architecture)](#architecture) | 📖 [Full documentation](#docs) |
-| 🎛️ [Handlers & filters](#handlers) | 💬 [Context shortcuts](#context) | 🧱 [Rich Messages](#rich-messages) |
-| 🧩 [HTML Widgets & TON (10.4)](#widgets) | 🍽️ [Menus](#menus) | 🧙 [Wizard](#wizard) |
-| ️ [Interactive menus](#menus) | 🧙 [Wizard (forms + buttons + edit/delete)](#wizard) | ❓ [Inline mode](#inline) |
-| 📣 [Broadcast](#broadcast) | 📎 [Files & media](#files) | 🛡️ [Reliability & rate limiting](#ratelimit) |
-| 🗃️ [Sessions](#sessions) | 🇮🇩 [Human-readable errors](#errors) | 🕸️ [Webhooks & serverless](#webhook) |
-| 🔌 [Proxy transport](#proxy) | 🧪 [Transformers](#transformers) | 📈 [Analytics & statistics](#analytics) |
-| 🧩 [Examples](#examples) | 🔬 [Testing](#testing) | 📂 [Repo structure](#structure) |
-| 🕐 [Changelog](#changelog) | 📄 [License](#license) | |
-
 <a id="why"></a>
-## ⚡ Why telebibz?
+## Why TeleBibz?
 
-> [!TIP]
-> **One principle:** every feature that needs a plugin in grammY is **built in** here —
-> wizard, menus, rate limiting, broadcast, file download — and polling that *never dies* on 409.
-
-- 🧠 **The grammY API you already know** — `bot.cmd()`, `bot.hears()`, `ctx.reply()`, middleware, transformers
-- 🧙 **Built-in Wizard v3.1** — question-and-answer forms with **choice buttons** (reply/inline) and **edit/delete** message modes
-- 🛡️ **Bulletproof** — 429 auto-retry, throttler, per-user limiter, polling auto-retry on 409 conflict
-- 🇮🇩 **Human-readable errors** — every Telegram error is translated into a plain-language suggestion
-- 🔌 **Proxy API for any method** — `api.anyMethod({...})` works automatically, even for methods not released yet
-- 🪶 **Light & honest** — 4 dependencies, all genuinely used and tested
+- Familiar handler model: `bot.cmd()`, `bot.hears()`, `ctx.reply()`, middleware, and transformers.
+- Built-in wizard forms with reply/inline choice buttons, validation, progress placeholders, and `send`/`edit`/`delete` modes.
+- Built-in menus, sessions, broadcast, file download, per-user limiting, a start-spaced API throttler, and 429 retries that honor `retry_after`.
+- Long polling retries 409 conflicts and network failures with bounded delays; `stop()` interrupts those waits.
+- Telegram errors are translated into a plain-language explanation and a suggested fix.
+- The API proxy exposes the 194 registered Bot API methods and rejects misspelled names with a suggestion. Custom methods remain available through `api.callApi()`.
+- Four runtime dependencies: `axios`, `debug`, `https-proxy-agent`, and `mime-types`.
 
 <a id="matrix"></a>
-## 📊 Feature Matrix — grammY parity
+## Features
 
 | Feature | grammY | telebibz |
 |---|:---:|:---:|
-| Proxy API for **any method** (auto-generated) | ✅ | ✅ |
-| **193 method-specific Bot API payload signatures** (`callApi`) | ✅ | ✅ |
+| Registered Bot API methods through the API proxy | ✅ | ✅ |
+| **194 method-specific Bot API payload signatures** (`callApi`) | ✅ | ✅ |
 | Rich Messages: blocks, entities, drafts, media, animated emoji | varies by API | ✅ built-in |
 | HTML Widgets, widget queries, TON cards (Bot API 10.4) | ❌ | ✅ built-in |
+| Bot settings, BotFullInfo, owner invitations (Bot API 10.5) | ❌ | ✅ built-in |
 | ~60 typed shortcuts (sendMessage, banChatMember…) | ✅ | ✅ |
 | Full Context (~70 shortcuts reply/edit/admin/react) | ✅ | ✅ |
 | Business flavor (`business_connection_id` automatic) | plugin | ✅ built-in |
@@ -88,17 +58,17 @@ dependencies that are *actually used*, and an Indonesia-first community.
 | Keyboard & InlineKeyboard fluent classes | ✅ | ✅ |
 | Interactive menus | plugin | ✅ built-in `Menu/MenuContainer` |
 | Wizard/conversations | plugin | ✅ built-in — **+ choice buttons & `edit`/`delete` modes** |
-| 409-resilient long polling | ❌ (fatal crash) | ✅ built-in (auto-retry 5 s) |
-| Webhook: instant 200 ACK + `update_id` dedupe | ❌ | ✅ built-in (`awaitProcessing` opt-in) |
+| 409-aware long polling | ❌ | ✅ built-in (retry after 5 s) |
+| Webhook: fast 200 ACK + `update_id` dedupe after successful processing | ❌ | ✅ built-in (`awaitProcessing` opt-in) |
 | Broadcast ready to use | ❌ | ✅ `bot.broadcast()` |
-| Humanized errors + suggestions | ❌ | ✅ `humanize()` |
+| Human-readable errors + suggestions | ❌ | ✅ `humanize()` |
 | Boot banner + debug logging | ❌ | ✅ (`DEBUG=telebibz*`) |
 | HTTP(S) proxy for VPS | ⚠️ manual | ✅ `proxy` transport option |
-| TypeScript | ✅ full | ✅ method-specific types for 193 Bot API methods |
-| Documentation language | en | **🇬🇧 + 🇮🇩 + 🇨🇳** |
+| TypeScript | ✅ full | ✅ method-specific types for 194 Bot API methods |
+| Documentation language | en | Indonesian, English, Simplified Chinese |
 
 <a id="install"></a>
-## 📥 Installation & Requirements
+## Installation & Requirements
 
 **Requirements:** Node.js ≥ 20 (uses global `FormData`/`Blob` for uploads; Node 18 is EOL).
 
@@ -110,11 +80,11 @@ yarn add @xbibzlibrary/telebibz
 pnpm add @xbibzlibrary/telebibz
 ```
 
-**Runtime dependencies (all used, all tested):**
+**Runtime dependencies:**
 
 | Package | Purpose |
 |---|---|
-| `axios ^1.20` | keep-alive transport + streaming `downloadFile` |
+| `axios ^1.21.1` | keep-alive transport + streaming `downloadFile` |
 | `mime-types ^3.0` | content-type detection for uploads |
 | `https-proxy-agent ^9.1` | VPS proxy transport option |
 | `debug ^4.4` | logging via `DEBUG=telebibz:net,telebibz:ratelimit` |
@@ -123,7 +93,7 @@ Get your bot token from **@BotFather** → `/newbot`. The constructor validates 
 format (`123456:ABC…`) and throws a helpful error if it's wrong.
 
 <a id="quickstart"></a>
-## 🚀 Quick Start
+## Quick Start
 
 ```js
 const { TeleBibz } = require('@xbibzlibrary/telebibz');
@@ -148,7 +118,7 @@ BOT_TOKEN=123:abc node index.js
 ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
 ┃  bot      : @yourbot (id 123456)      ┃
 ┃  mode     : long-polling              ┃
-┃  library  : telebibz 3.1.2 (Node.js)  ┃
+┃  library  : telebibz 3.3.0 (Node.js)  ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ✔ waiting for updates… (Ctrl+C to stop)
 ```
@@ -159,7 +129,7 @@ BOT_TOKEN=123:abc node index.js
 > crashing** and boots the moment the lane is free. No PM2 babysitting needed.
 
 <a id="architecture"></a>
-## 🧠 How It Works (Architecture)
+## How It Works (Architecture)
 
 ```
                        ┌─────────────────────────────────────────────┐
@@ -197,9 +167,9 @@ transformer pipeline → axios → Telegram. Any thrown error becomes a `BotErro
 and flows to `opts.onError` or the humanized reporter.
 
 <a id="docs"></a>
-## 📖 Full Documentation
+## Full Documentation
 
-### 🏗️ Constructor & options
+### Constructor & options
 
 ```js
 const bot = new TeleBibz('TOKEN', {
@@ -214,7 +184,7 @@ const bot = new TeleBibz('TOKEN', {
 ```
 
 <a id="handlers"></a>
-### 🎛️ Handlers & filters
+### Handlers & filters
 
 ```js
 bot.cmd('ping',           (ctx) => ctx.reply('pong'));     // /ping
@@ -253,7 +223,7 @@ bot.cmd('echo', (ctx) => ctx.reply(`args: ${ctx.match}`)); // /echo hello → "h
 ```
 
 <a id="context"></a>
-### 💬 Context shortcuts
+### Context shortcuts
 
 `ctx` wraps every update kind (message, edited, channel, business, callback,
 inline…) with unified accessors: `chat`, `from`, `chatId`, `msgId`, `msg`,
@@ -273,11 +243,33 @@ Business accounts: replies inside a business context automatically carry
 `business_connection_id`.
 
 <a id="rich-messages"></a>
-### 🧱 Rich Messages, animated emoji, media & drafts (Bot API 10.4)
+<a id="bot-settings"></a>
+### Bot settings (Bot API 10.5)
+
+`setMySettings` moves bot configuration from @BotFather into code. TeleBibz validates field names, types, and enum values before sending the request, then updates `bot.botInfo` locally.
+
+```js
+await bot.init();
+await bot.setMySettings({
+  supports_inline_queries: true,
+  inline_query_placeholder: 'Search products…',
+  callback_query_mode: 'auto',
+});
+
+console.log(bot.inviteLink()); // https://t.me/botinvite/<username>
+
+bot.on('message:write_access_allowed', (ctx) => {
+  if (ctx.inviter) return ctx.reply(`Invited by ${ctx.inviter.first_name}.`);
+});
+```
+
+With `callback_query_mode: 'auto'` or `'inline'`, a callback may carry `inline_message_id` instead of `message`. Context edit helpers and `ctx.replyEphemeralToCallback()` handle that shape; reactions and deletion still require a chat and message ID. `getMe()` returns `BotFullInfo`, including `active_usernames`, and expandable rich quotations now use `blocks` (the builder still accepts plain text).
+
+### Rich Messages, animated emoji, media & drafts (Bot API 10.4)
 
 A **Rich Message** is Telegram's structured message format: one message can combine rich-text entities, headings, lists, quotations, tables, maps, buttons, media blocks, and more. TeleBibz provides builders and Context shortcuts; the official [Telegram Bot API reference](https://core.telegram.org/bots/api) remains authoritative for current limits and eligibility.
 
-> **Coverage note:** the package includes a type-level registry for **193 Bot API methods** and typed payloads through `api.callApi()`. This does not mean all 193 endpoints can be safely or meaningfully tested live: many require real updates, admin rights, payments, or specific chats. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the live-test matrix and known limitations.
+> **Coverage note:** the package includes a type-level registry for **194 Bot API methods** and typed payloads through `api.callApi()`. This does not mean all 194 endpoints can be safely or meaningfully tested live: many require real updates, admin rights, payments, or specific chats. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the live-test matrix and known limitations.
 
 #### 1. Choose exactly one content mode
 
@@ -367,7 +359,7 @@ Each block helper returns an `InputRichBlock` object. Blocks can be nested where
 |---|---|---|
 | Text | `paragraph(text)`, `heading(text, size)`, `pre(text, language)`, `footer(text)`, `divider()` | heading size is 1–6; preformatted blocks can name a language |
 | Math/navigation | `mathBlock(expression)`, `anchor(name)` | use the corresponding rich-text formula/reference helpers for inline content |
-| Lists/quotes | `list(items)`, `quote(blocks, credit)`, `expandableQuote(text, credit)`, `pullQuote(text, credit)` | a list item may be a string or a structured item; quotations can contain nested blocks |
+| Lists/quotes | `list(items)`, `quote(blocks, credit)`, `expandableQuote(blocksOrText, credit)`, `pullQuote(text, credit)` | a list item may be a string or a structured item; quotations can contain nested blocks |
 | Tables/disclosure | `table(cells, options)`, `details(summary, blocks, open)` | each cell supplies `align` and `valign`; options: `bordered`, `striped`, `compact`, `caption` |
 | Location | `map(location, zoom, width, height, caption, credit)` | `location` is `{ latitude, longitude }` |
 | Media | `animation(media, caption)`, `audio(media, caption)`, `document(media, caption)`, `photo(media, caption)`, `video(media, caption)`, `voiceNote(media, caption)` | `media` is an `InputMedia*` object; `File` uploads are collected recursively into multipart `attach://` fields |
@@ -488,7 +480,7 @@ Guest query answers require the `guest_query_id` from an actual incoming guest u
 
 #### 8. Complete typed Bot API access
 
-All **193 method names and payload signatures** in the vendored Bot API schema are available in TypeScript through `api.callApi()` and `api.raw()`:
+All **194 method names and payload signatures** in the vendored Bot API schema are available in TypeScript through `api.callApi()` and `api.raw()`:
 
 ```js
 // JavaScript or TypeScript: method name + payload object
@@ -511,7 +503,7 @@ The declarations are vendored from `@grammyjs/types@5.0.0` under MIT (see [`NOTI
 
 #### Limits and troubleshooting
 
-The Bot API 10.4 type schema documents these Rich Message ceilings: **32,768 UTF-8 characters**, **500 blocks** (including nested/list/table/quotation/details content), **16 nesting levels**, **50 media attachments**, and **20 table columns**. Map blocks use zoom 0–24 and width/height 0–10,000; the buttons block allows 1–8 buttons. Telegram can update limits, so check the [official reference](https://core.telegram.org/bots/api) before building large payloads. The server remains the final validator.
+The Bot API 10.5 type schema documents these Rich Message ceilings: **32,768 UTF-8 characters**, **500 blocks** (including nested/list/table/quotation/details content), **16 nesting levels**, **50 media attachments**, and **20 table columns**. Map blocks use zoom 0–24 and width/height 0–10,000; the buttons block allows 1–8 buttons. Telegram can update limits, so check the [official reference](https://core.telegram.org/bots/api) before building large payloads. The server remains the final validator.
 
 Common failures:
 
@@ -522,10 +514,10 @@ Common failures:
 
 #### Live verification and limits
 
-On 2026-09-28, a live smoke test against a user-provided bot succeeded for rich blocks, HTML, Markdown, animated custom emoji, plain/rich drafts, multipart media, photo/audio/document/video/voice-note blocks, collage/slideshow, live photo, GIF via `sendAnimation`, and HTML media references. Ephemeral `sendMessage`/`sendRichMessage` failed with Telegram's `BOT_NOT_ADMIN`; paid media was not sent because it can involve Stars; callback buttons were not clicked; all 193 endpoints were not exercised live. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the exact outcomes and test boundaries.
+On 2026-09-28, a live smoke test against a user-provided bot succeeded for rich blocks, HTML, Markdown, animated custom emoji, plain/rich drafts, multipart media, photo/audio/document/video/voice-note blocks, collage/slideshow, live photo, GIF via `sendAnimation`, and HTML media references. Ephemeral `sendMessage`/`sendRichMessage` failed with Telegram's `BOT_NOT_ADMIN`; paid media was not sent because it can involve Stars; callback buttons were not clicked; not every endpoint was exercised live. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the exact outcomes and test boundaries.
 
 <a id="widgets"></a>
-### 🧩 HTML Widgets, TON cards & share themes (Bot API 10.4)
+### HTML Widgets, TON cards & share themes (Bot API 10.4)
 
 Bot API 10.4 (9 Nov 2026) lets bots render **HTML widgets** inside a message bubble, receive queries from them, and update their data without resending. Everything is wired in TeleBibz — registry, typed payloads, Context helpers, filters and `allowed_updates`.
 
@@ -567,7 +559,7 @@ await bot.api.sendSharedWidget({ chat_id: 123456789, widget_id: 'wid-1', caption
 Limits: HTML 1–32,768 bytes (≤ 4,096 bytes after zlib compression at max level), 5 queries / 5 s per user, private chats only, not forwardable, not copyable. Full guide: [docs/guide/widgets.md](docs/guide/widgets.md).
 
 <a id="keyboards"></a>
-### 🔘 Keyboards & buttons
+### Keyboards & buttons
 
 ```js
 const { btn, url, webApp, copy, kb, InlineKeyboard, Keyboard } = require('@xbibzlibrary/telebibz');
@@ -587,7 +579,7 @@ bot.cmd('menu', (ctx) =>
 - Fluent classes: `new InlineKeyboard().text(...).url(...).row().text(...).build()` and `new Keyboard().text(...).requestContact(...).resized().build()` (real reply keyboards).
 
 <a id="menus"></a>
-### 🍽️ Interactive menus
+### Interactive menus
 
 ```js
 const { Menu, MenuContainer } = require('@xbibzlibrary/telebibz');
@@ -609,7 +601,7 @@ Submenus swap the keyboard in place via `editMessageReplyMarkup`; stale button
 presses are answered with a friendly alert instead of crashing.
 
 <a id="wizard"></a>
-### 🧙 Wizard — conversation forms, zero boilerplate
+### Wizard — conversation forms
 
 ```js
 bot.wizard('register', {
@@ -663,7 +655,7 @@ Stale buttons (clicked after the wizard advanced/ended) get a safe alert —
 the bot never crashes. `parse`/`validate` also apply to button values.
 
 <a id="inline"></a>
-### ❓ Inline mode
+### Inline mode
 
 ```js
 const { iq } = require('@xbibzlibrary/telebibz');
@@ -679,7 +671,7 @@ bot.inlineQuery(/cat/i, async (ctx) => {
 Builders: `iq.article/photo/gif/video/audio/location/sticker`.
 
 <a id="broadcast"></a>
-### 📣 Broadcast (rate-limit safe)
+### Broadcast (rate-limit safe)
 
 ```js
 const result = await bot.broadcast([111, 222, 333], 'Announcement!', { delay: 35 });
@@ -691,7 +683,7 @@ const result = await bot.broadcast([111, 222, 333], 'Announcement!', { delay: 35
 35 ms (≈28 msg/s, safely under Telegram limits).
 
 <a id="files"></a>
-### 📎 Files & media
+### Files & media
 
 ```js
 const { InputFile, InputMediaBuilder } = require('@xbibzlibrary/telebibz');
@@ -714,7 +706,7 @@ payload (media groups, thumbnails, …). `api.downloadFile(file_id, dest)` works
 standalone too.
 
 <a id="ratelimit"></a>
-### 🛡️ Reliability & rate limiting
+### Reliability & rate limiting
 
 ```js
 const { autoRetry, throttler, limiter } = require('@xbibzlibrary/telebibz');
@@ -729,7 +721,7 @@ Long polling is resilient by default: 409 conflicts retry every 5 s
 `stop()` exits cleanly (`await bot.runPromise`).
 
 <a id="sessions"></a>
-### 🗃️ Sessions
+### Sessions
 
 ```js
 const { session } = require('@xbibzlibrary/telebibz');
@@ -748,7 +740,7 @@ bot.on(':text', (ctx) => { ctx.session.count++; });
 `ctx.session` is always present, even without configuration.
 
 <a id="errors"></a>
-### 🇮🇩 Human-readable errors
+### Human-readable errors
 
 Every error is reported with an actionable suggestion:
 
@@ -763,7 +755,7 @@ stale callbacks, oversize files, …). Override with
 `new TeleBibz(token, { onError: (err, ctx) => {} })`.
 
 <a id="webhook"></a>
-### 🕸️ Webhooks & serverless
+### Webhooks & serverless
 
 ```js
 const http = require('http');
@@ -780,7 +772,7 @@ Remember `await bot.init()` first when you don't call `launch()` (it fetches
 bot info), and `setWebhook(url)` via `bot.api.setWebhook({ url })`.
 
 <a id="proxy"></a>
-### 🔌 Proxy transport (VPS behind a proxy)
+### Proxy transport (VPS behind a proxy)
 
 ```js
 const { TeleBibz, createTransport } = require('@xbibzlibrary/telebibz');
@@ -793,7 +785,7 @@ const bot = new TeleBibz(token, {
 point at a local Bot API server.
 
 <a id="transformers"></a>
-### 🧪 Transformers (escape hatch)
+### Transformers (escape hatch)
 
 ```js
 bot.api.config.use(async (prev, method, payload) => {
@@ -801,109 +793,50 @@ bot.api.config.use(async (prev, method, payload) => {
   return prev(method, payload);
 });
 
-// any method, even unreleased ones (Proxy magic):
-await bot.api.sendDiceCustom({ chat_id: 1, emoji: '🎲' });
+// Custom or unregistered methods use callApi explicitly:
+await bot.api.callApi('sendDiceCustom', { chat_id: 1, emoji: '🎲' });
 ```
-
-<a id="analytics"></a>
-## 📈 Analytics & Statistics
-
-### 📊 This repo in numbers
-
-| Metric | Value |
-|---|---|
-| 📦 Source modules | **18 files** in `lib/` |
-| 📝 Total lines of code | **2,105** in `lib/` (no build step) |
-| 🔌 Bot API methods | **193 typed method signatures** via `api.callApi()` + dynamic Proxy |
-| ⌨️ Context shortcuts | **50+** (reply/edit/delete/admin/react…) |
-| 🧪 Offline tests | **66/66 passing**, including local HTTP transport and Bot API 10.4 tests |
-| 🧩 Ready examples | **8** in `examples/` |
-| 📦 Runtime dependencies | **4** — all used, all tested |
-
-### ⬇️ Downloads & popularity (live from npm)
-
-[![per day](https://img.shields.io/npm/dd/@xbibzlibrary/telebibz?style=flat-square&label=day&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![per week](https://img.shields.io/npm/dw/@xbibzlibrary/telebibz?style=flat-square&label=week&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![per month](https://img.shields.io/npm/dm/@xbibzlibrary/telebibz?style=flat-square&label=month&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-[![total](https://img.shields.io/npm/dt/@xbibzlibrary/telebibz?style=flat-square&label=total&color=informational)](https://www.npmjs.com/package/@xbibzlibrary/telebibz)
-
-### 📏 Module size map (lines of code)
-
-The figures below are generated from the current `lib/*.js` source. They are informational, not bundle-size measurements.
-
-```text
-context.js          250  Context accessors, replies, edits and helpers
-wizard.js           247  Guided forms, buttons, edit/delete modes
-telebibz.js         209  Bot class, lifecycle, update dispatch
-telegram-methods.js 192  Runtime registry for 193 API method names
-composer.js         193  Middleware composition and filters
-rich.js             175  Rich Message, entity and block builders
-api.js              168  Typed API adapters, Proxy and transformers
-net.js              115  HTTP transport and multipart upload
-menus.js              90  Menu and MenuContainer
-keyboard.js           83  Keyboard builders and fluent classes
-ratelimit.js          74  Retry, throttler and limiter
-logger.js             68  Logs and boot banner
-runner.js             54  Polling and retry handling
-file.js               48  File/InputFile and media builders
-session.js            44  Swappable session storage
-errors.js             35  Error translations
-broadcast.js          35  Broadcast helper
-inline-query.js       33  Inline matching and result builders
-```
-
-### 🗺️ Repo health
-
-<div align="center">
-
-[![repo card](https://github-readme-stats.vercel.app/api/pin/?username=XbibzOfficial777&repo=telebibz&show_owner=false)](https://github.com/XbibzOfficial777/telebibz)
-
-</div>
-
-<details>
-<summary>📅 Star history (click to open)</summary>
-
-![Star History](https://api.star-history.com/svg?repos=XbibzOfficial777/telebibz&type=Date)
-
-</details>
 
 <a id="examples"></a>
-## 🧩 Ready Examples (`examples/`)
+## Examples (`examples/`)
 
 | File | Content |
 |---|---|
-| `01-quickstart.js` | bot up in 6 lines |
-| `02-menu-tombol.js` | colored keyboard + animated icons |
-| `03-wizard.js` | registration form + **buttons + edit mode** |
-| `04-broadcast.js` | admin blast |
+| `01-quickstart.js` | first bot, commands, text handlers |
+| `02-menu-tombol.js` | inline keyboard and callbacks |
+| `03-wizard.js` | registration form, choice buttons, edit mode |
+| `04-broadcast.js` | admin broadcast with recipient confirmation |
 | `05-kirim-file.js` | photos & documents from buffers |
 | `06-menu.js` | interactive menus + submenus |
 | `07-inline-query.js` | inline mode with result builders |
-| `08-rich-message.js` | rich messages, live photo, drafts, ephemeral messages, raw API |
+| `08-rich-message.js` | rich messages, drafts, ephemeral messages |
+| `09-widget.js` | HTML widgets, widget queries, data edits |
+| `10-bot-settings.js` | Bot API 10.5 settings, BotFullInfo, owner invitations |
 
 Run any of them with `BOT_TOKEN=123:abc node examples/01-quickstart.js`.
 
 <a id="testing"></a>
-## 🔬 Testing & Live Proof
+## Testing
 
 ```bash
-npm test          # 66 offline checks, including local HTTP transport + Bot API 10.4 tests
+npm test          # 93 offline checks, including local HTTP transport + Bot API 10.5 tests
 npm run typecheck # verify declarations and method-specific Bot API payload types
 ```
 
-The 66 automated checks and `npm run typecheck` are offline/mocked and do not need a bot token. A separate live smoke test was performed with the owner's test bot: rich blocks, HTML/Markdown, animated custom emoji, drafts, media blocks, collage/slideshow, live photo, and multipart media references passed. Ephemeral sends were rejected by Telegram with `BOT_NOT_ADMIN`; paid media and all 193 endpoints were not tested live. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the exact matrix, known limits, and failures.
+The 93 automated checks and `npm run typecheck` are offline/mocked and do not need a bot token. A separate live smoke test was performed with the owner's test bot: rich blocks, HTML/Markdown, animated custom emoji, drafts, media blocks, collage/slideshow, live photo, and multipart media references passed. Ephemeral sends were rejected by Telegram with `BOT_NOT_ADMIN`; paid media and every endpoint were not tested live. See [`VERIFIKASI-MENDALAM.md`](VERIFIKASI-MENDALAM.md) for the exact matrix, known limits, and failures.
 
 Debug logging: `DEBUG=telebibz:net,telebibz:ratelimit node yourbot.js`.
 
 <a id="structure"></a>
-## 📂 Repo Structure (18 JavaScript modules + vendored API types)
+## Repository structure
 
 | File | Role |
 |---|---|
 | `lib/net.js` | axios keep-alive transport + multipart `attach://` |
-| `lib/api.js` | Bot API methods + any-method Proxy + transformers |
+| `lib/api.js` | Bot API methods, registered-method proxy, transformers |
+| `lib/bot-settings.js` | `setMySettings` validation and Bot API 10.5 link helpers |
 | `lib/rich.js` | Rich Message entities, block builders, draft-safe helpers |
-| `lib/telegram-methods.js` | registry of 193 Bot API method names |
+| `lib/telegram-methods.js` | registry of 194 Bot API method names |
 | `lib/composer.js` | middleware, `on('message:photo')` filters, `errorBoundary` |
 | `lib/context.js` | ctx object + 50-ish reply/edit/delete/callback shortcuts |
 | `lib/session.js` | per user:chat sessions (swappable storage) |
@@ -912,45 +845,33 @@ Debug logging: `DEBUG=telebibz:net,telebibz:ratelimit node yourbot.js`.
 | `lib/menus.js` | `Menu`/`MenuContainer` interactive menus |
 | `lib/keyboard.js` | button builders + fluent `InlineKeyboard`/`Keyboard` |
 | `lib/ratelimit.js` | `autoRetry` 429 · `throttler` queue · per-user `limiter` |
-| `lib/broadcast.js` | rate-limit-safe blast |
+| `lib/broadcast.js` | paced broadcast with per-recipient results |
 | `lib/file.js` | `File`/`InputFile` (Buffer/path/stream) + `InputMediaBuilder` |
 | `lib/inline-query.js` | query matcher + inline result builders |
-| `lib/errors.js` | humanized errors + suggestions |
+| `lib/errors.js` | plain-language errors + suggestions |
 | `lib/logger.js` | framed logs + boot banner |
 | `types/telegram-bot-api/` | vendored Bot API types (MIT); no runtime code |
 | `index.js` / `index.d.ts` | export door + typed method/payload surface |
 
 <a id="changelog"></a>
-## 🕐 Changelog
+## Changelog
 
-- **Unreleased — Bot API 10.4** — rich messages, animated emoji, drafts, live photos, all 193 typed method payloads; 66 offline checks and richer live verification. Details: [`CHANGELOG.md`](CHANGELOG.md).
+- **3.3.0 — Bot API 10.5** — `setMySettings`, `BotFullInfo`, owner invitations, callback modes, expandable quotation blocks, logic hardening, and refreshed documentation. Details: [`CHANGELOG.md`](CHANGELOG.md).
 - **3.1.0** — wizard: choice buttons (reply/inline), `edit`/`delete` modes, auto cleanup, programmatic helpers · tests 24 → 30
-- **3.0.0** — production-grade grammY parity: axios keep-alive, transformers, menus, inline query, limiter
+- **3.0.0** — axios keep-alive transport, transformers, menus, inline query, limiter
 - **2.0.0** — engine rewritten from scratch, multipart transport, native Node webhook
 - **1.0.0** — grammY architecture recode
 
-> Full details in [`CHANGELOG.md`](CHANGELOG.md). Deep architecture study (🇮): [`ANALISIS-telebibz.md`](ANALISIS-telebibz.md).
+> Full details in [`CHANGELOG.md`](CHANGELOG.md). Architecture notes (Indonesian): [`ANALISIS-telebibz.md`](ANALISIS-telebibz.md).
 
 <a id="publishing"></a>
-## 📦 Automated npm publishing
+## Automated npm publishing
 
 `.github/workflows/auto-publish.yml` publishes on pushes to `main` (except release commits tagged with `[skip release]`) or manually on the `main` branch via **Actions → Auto publish to npm → Run workflow** (the job rejects dispatches from other branches). Before enabling it, configure a GitHub Actions Environment named `npm-release` and add the repository/environment secret **`NPM_TOKEN`** with permission to publish `@xbibzlibrary/telebibz`. No credential is stored in this repository.
 
 The workflow derives the next patch version from the greater of the checked-in version and npm's latest version, then runs runtime tests, TypeScript checks, JS syntax checks, package dry-run, and production dependency audit. It publishes publicly, commits the bumped `package.json`/lockfile, creates an annotated `vX.Y.Z` tag, and a GitHub release. A failed validation stops before publish. The CI/release workflows have been reviewed locally; a real GitHub Actions run and npm publish still require repository access and the secret.
 
 <a id="license"></a>
-## 📄 License
+## License
 
 **MIT** © Xbibz Technology ID — architecture inspired by [grammY](https://grammy.dev) (MIT, see [`NOTICE.md`](NOTICE.md)).
-
----
-
-<div align="center">
-
-**Made with ❤️ by Xbibz Technology ID**
-
-If telebibz helps you, a ⭐ on this repo means a lot.
-
-[![repo views](https://komarev.com/ghpvc/?username=XbibzOfficial777&repo=telebibz&style=flat-square&color=blueviolet&label=repo+views)](https://github.com/XbibzOfficial777/telebibz)
-
-</div>

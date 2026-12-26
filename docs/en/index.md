@@ -3,41 +3,42 @@ layout: home
 hero:
   name: TeleBibz
   text: Telegram Bot API for Node.js
-  tagline: Handle updates, compose middleware, and call the Bot API with one library.
+  tagline: Handlers, middleware, wizards, menus, sessions, and all 194 typed Bot API 10.5 methods in one package.
   image:
     src: /telebibz-hero.svg
-    alt: TeleBibz code and a Telegram bot reply
+    alt: ''
 features:
   - icon:
       src: /feature-start.svg
-      alt: Code icon
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: Start quickly
-    details: Install the package, set a BotFather token, and start long polling.
+    title: 194 typed Bot API methods
+    details: The complete Bot API 10.5 surface, including setMySettings, with TypeScript declarations.
+    link: /en/reference/methods
+    linkText: Browse the method list
   - icon:
       src: /feature-modules.svg
-      alt: Modules icon
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: A consistent API
-    details: Work with handlers, context, keyboards, menus, wizards, sessions, and uploads.
+    title: Built-in wizards, menus, and sessions
+    details: Multi-step forms with validation, nested inline menus, and per-user sessions.
+    link: /en/guide/wizard
+    linkText: Open the wizard guide
   - icon:
       src: /feature-reliable.svg
-      alt: Reliability icon
+      alt: ''
       width: 32
       height: 32
       wrap: true
-    title: Runtime controls
-    details: Configure webhooks, rate limits, retries, errors, and test transports.
+    title: 429 retries and 409-safe polling
+    details: Rate limits, webhook deduplication, graceful shutdown, and transports you can test offline.
+    link: /en/guide/reliability
+    linkText: Read the reliability guide
 ---
-
-<div class="telebibz-note">
-  <strong>Start here</strong>
-  <p>Follow the <a href="/en/guide/getting-started">installation guide</a>, then explore <a href="/en/guide/handlers">handlers</a> and the <a href="/en/reference/api">Bot API reference</a>.</p>
-</div>
 
 ## Learning path
 
@@ -48,11 +49,7 @@ features:
   <DocCard icon="bot" href="/en/guide/wizard" title="04 · Wizards" description="Build multi-step forms with validation and choices." />
 </div>
 
-## About TeleBibz
-
-TeleBibz is a Telegram Bot API library for Node.js, published as [`@xbibzlibrary/telebibz`](https://www.npmjs.com/package/@xbibzlibrary/telebibz). The current package requires **Node.js 18 or later** and includes TypeScript declarations.
-
-This documentation covers handlers, middleware, sessions, keyboards, media, Rich Messages, and deployment. For current endpoint parameters, permissions, and limits, consult the [official Telegram Bot API documentation](https://core.telegram.org/bots/api).
+Requires **Node.js 20 or later**. For current endpoint parameters, permissions, and limits, consult the [official Telegram Bot API documentation](https://core.telegram.org/bots/api).
 
 <div class="telebibz-note">
   <strong>Bot token</strong>

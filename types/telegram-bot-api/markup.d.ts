@@ -109,9 +109,9 @@ export interface CallbackQuery {
     id: string;
     /** Sender */
     from: User;
-    /** Message sent by the bot with the callback button that originated the query */
+    /** Message sent by the bot with the callback button that originated the query. Absent when inline_message_id is used instead, depending on the callback_query_mode setting of setMySettings. */
     message?: MaybeInaccessibleMessage;
-    /** Identifier of the message sent via the bot in inline mode, that originated the query */
+    /** Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the callback_query_mode setting of setMySettings. */
     inline_message_id?: string;
     /** Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games. */
     chat_instance: string;

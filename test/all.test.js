@@ -23,8 +23,8 @@ function buatBot(overrides = {}, options = {}) {
   const transport = async (method, payload = {}) => {
     calls.push({ method, payload });
     if (method === 'getMe') return { id: 99, is_bot: true, first_name: 'Tes', username: 'tesbot' };
-    if (method === 'sendMessage') return { message_id: calls.length, ...payload };
     if (overrides[method]) return overrides[method](payload);
+    if (method === 'sendMessage') return { message_id: calls.length, ...payload };
     return true;
   };
   const bot = new TeleBibz('123456:TESTTOKEN-TESTTOKEN-TESTTOKEN-TESTOKEN', { ...options, silent: true, transport });
@@ -267,11 +267,13 @@ t('update dari session key sama tetap berurutan untuk menjaga state', async () =
 });
 
 /* ===== 15. Proxy API generik: metode apapun ===== */
-t('Proxy: api.metodeBebas(payload) → callApi mentah', async () => {
+t('Proxy: metode registry jalan, typo gagal cepat, callApi untuk metode custom', async () => {
   const { bot, calls } = buatBot(); await boot(bot);
-  await bot.api.sendDiceCustom({ chat_id: 1, emoji: '🎲' });
-  const c = calls.find((x) => x.method === 'sendDiceCustom');
-  assert.ok(c && c.payload.emoji === '🎲');
+  await bot.api.sendDice({ chat_id: 1, emoji: '🎲' });
+  assert.ok(calls.some((x) => x.method === 'sendDice'));
+  assert.throws(() => bot.api.sendDiceCustom({ chat_id: 1 }), /bukan metode Bot API/);
+  await bot.api.callApi('sendDiceCustom', { chat_id: 1, emoji: '🎲' });
+  assert.ok(calls.some((x) => x.method === 'sendDiceCustom'));
 });
 
 /* ===== 16. transformer pipeline ===== */
@@ -526,7 +528,7 @@ t('wizard v3.1: klik tombol usang → alert aman, wizard tidak rusak', async () 
     id: 'wq2', from: USER, chat_instance: 'x', data: 'wiz:tokenpalsu:0:0',
     message: { message_id: 1, from: { id: 99, is_bot: true, first_name: 'B' }, chat: CHAT, date: 1 },
   } });
-  const alert = calls.find((c) => c.method === 'answerCallbackQuery' && /usang/i.test(c.payload.text || ''));
+  const alert = calls.find((c) => c.method === 'answerCallbackQuery' && /tidak berlaku/i.test(c.payload.text || ''));
   assert.ok(alert && alert.payload.show_alert === true);
   await bot.handleUpdate(uMsg('jawaban asli'));   // wizard masih berjalan normal
 });
@@ -551,11 +553,11 @@ t('wizard v3.1: wizard.cancel() membatalkan sesi secara programatis', async () =
 
 /* ===== 31+. Bot API 10.4: widget, ephemeral callback, filter baru ===== */
 
-t('registry memuat seluruh 193 metode Bot API 10.4', async () => {
+t('registry memuat seluruh 194 metode Bot API 10.5', async () => {
   const { TELEGRAM_API_METHODS } = require('..');
-  assert.strictEqual(TELEGRAM_API_METHODS.length, 193);
+  assert.strictEqual(TELEGRAM_API_METHODS.length, 194);
   for (const m of ['sendWidget', 'sendSharedWidget', 'answerWidgetQuery', 'editMessageWidgetData',
-    'editSharedWidgetData', 'getUniqueGift', 'deleteBusinessAccountGift', 'getChatShareThemeBackdrops']) {
+    'editSharedWidgetData', 'getUniqueGift', 'deleteBusinessAccountGift', 'getChatShareThemeBackdrops', 'setMySettings']) {
     assert.ok(TELEGRAM_API_METHODS.includes(m), `${m} belum ada di registry`);
   }
 });
@@ -688,6 +690,215 @@ t('session onlyWhenChanged tidak menulis ulang session yang tidak berubah', asyn
   await mw2({ from: { id: 9 }, chat: { id: 9 } }, async () => {});
   await mw2({ from: { id: 9 }, chat: { id: 9 } }, async () => {});
   assert.strictEqual(writes, 4);
+});
+
+
+/* ===== Bot API 10.5: setMySettings, BotFullInfo, callback inline, inviter ===== */
+
+t('setMySettings: payload tervalidasi, botInfo ikut diperbarui, invite link benar', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  await bot.setMySettings({ supports_inline_queries: true, inline_query_placeholder: 'cari…', callback_query_mode: 'auto', has_topic_sidebar: true });
+  const call = calls.find((c) => c.method === 'setMySettings');
+  assert.deepStrictEqual(call.payload, {
+    supports_inline_queries: true, inline_query_placeholder: 'cari…',
+    callback_query_mode: 'auto', has_topic_sidebar: true,
+  });
+  assert.strictEqual(bot.botInfo.supports_inline_queries, true);
+  assert.strictEqual(bot.botInfo.inline_query_placeholder, 'cari…');
+  assert.strictEqual(bot.botInfo.has_topic_sidebar, true);
+  assert.strictEqual(bot.inviteLink(), 'https://t.me/botinvite/tesbot');
+  // Validasi klien: typo dan nilai di luar enum gagal sebelum request terkirim.
+  await assert.rejects(() => bot.setMySettings({ support_inline_queries: true }), /tidak dikenal/);
+  await assert.rejects(() => bot.setMySettings({ callback_query_mode: 'kadang' }), /callback_query_mode/);
+  await assert.rejects(() => bot.setMySettings({ inline_feedback_share_denominator: 7 }), /inline_feedback_share_denominator/);
+  await assert.rejects(() => bot.setMySettings({}), /minimal satu/);
+  await assert.rejects(() => bot.setMySettings({ can_join_groups: 'ya' }), /boolean/);
+  assert.strictEqual(calls.filter((c) => c.method === 'setMySettings').length, 1, 'yang tidak valid tidak boleh terkirim');
+});
+
+t('rich.expandableQuote memancarkan blocks (Bot API 10.5), teks lama tetap jalan', () => {
+  const { rich } = require('..');
+  assert.deepStrictEqual(rich.expandableQuote('halo'), {
+    type: 'expandable_blockquote',
+    blocks: [{ type: 'paragraph', text: 'halo' }],
+  });
+  const nested = rich.expandableQuote([rich.paragraph('a'), rich.list(['b'])], 'sumber');
+  assert.strictEqual(nested.blocks.length, 2);
+  assert.strictEqual(nested.credit, 'sumber');
+  assert.strictEqual('text' in nested, false);
+});
+
+t('callback_query_mode inline: ephemeral tanpa chat_id, edit via inline_message_id', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  bot.action('hint', async (ctx) => {
+    assert.strictEqual(ctx.chat, undefined);
+    await ctx.replyEphemeralToCallback('cuma kamu');
+    await ctx.editMessageText('diubah');
+  });
+  await bot.handleUpdate({ update_id: ++uid, callback_query: { id: 'cb-inline', data: 'hint', from: USER, inline_message_id: 'im-1', chat_instance: 'ci' } });
+  const send = calls.find((c) => c.method === 'sendMessage');
+  assert.strictEqual('chat_id' in send.payload, false, 'chat_id harus dihilangkan, bukan undefined');
+  assert.deepStrictEqual(send.payload.ephemeral_message_parameters, { callback_query_id: 'cb-inline' });
+  const edit = calls.find((c) => c.method === 'editMessageText');
+  assert.deepStrictEqual(edit.payload, { inline_message_id: 'im-1', text: 'diubah' });
+});
+
+t('write_access_allowed dari undangan owner: filter + ctx.inviter', async () => {
+  const { bot } = buatBot(); await boot(bot);
+  let seen;
+  bot.on('message:write_access_allowed', (ctx) => { seen = ctx.inviter && ctx.inviter.id; });
+  await bot.handleUpdate({
+    update_id: ++uid,
+    message: {
+      message_id: ++mid, from: USER, chat: CHAT, date: 1,
+      write_access_allowed: { inviter: { id: 4242, is_bot: false, first_name: 'Owner' } },
+    },
+  });
+  assert.strictEqual(seen, 4242);
+});
+
+t('perintah @username sekunder (active_usernames) tetap dikenali', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  bot.botInfo = { ...bot.botInfo, active_usernames: ['tesbot', 'tesbotai'] };
+  bot.cmd('start', (ctx) => ctx.reply('halo'));
+  await bot.handleUpdate(uMsg('/start@tesbotai'));
+  await bot.handleUpdate(uMsg('/start@botlain'));
+  assert.deepStrictEqual(texts(calls), ['halo']);
+});
+
+
+t('wizard: progres {step}/{total}, error validasi mempertahankan pertanyaan, pesan bersih', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  bot.wizard('daftar2', {
+    steps: [
+      { key: 'nama', ask: 'Langkah {step} dari {total}. Nama kamu?' },
+      { key: 'umur', ask: 'Langkah {step} dari {total}. Umur kamu?', parse: Number,
+        validate: (n) => (n > 0 && n < 120 ? null : 'Umur harus antara 1 dan 119.') },
+    ],
+    done: (a, ctx) => ctx.reply(`Selesai: ${a.nama}, ${a.umur}`),
+  });
+  await bot.handleUpdate(uMsg('/daftar2'));
+  await bot.handleUpdate(uMsg('Budi'));
+  await bot.handleUpdate(uMsg('999'));
+  await bot.handleUpdate(uMsg('30'));
+  assert.deepStrictEqual(texts(calls), [
+    'Langkah 1 dari 2. Nama kamu?',
+    'Langkah 2 dari 2. Umur kamu?',
+    'Umur harus antara 1 dan 119.\n\nLangkah 2 dari 2. Umur kamu?',
+    'Selesai: Budi, 30',
+  ]);
+});
+
+t('wizard: input non-teks dijawab petunjuk sekali, batal tanpa emoji', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  bot.wizard('tanya2', {
+    steps: [{ key: 'x', ask: 'Jawaban kamu?' }],
+    done: (a, ctx) => ctx.reply('ok'),
+  });
+  await bot.handleUpdate(uMsg('/tanya2'));
+  const foto = { update_id: ++uid, message: { message_id: ++mid, from: USER, chat: CHAT, date: 1, photo: [{ file_id: 'p' }] } };
+  await bot.handleUpdate(foto);
+  await bot.handleUpdate({ ...foto, update_id: ++uid });
+  await bot.handleUpdate(uMsg('batal'));
+  assert.deepStrictEqual(texts(calls), [
+    'Jawaban kamu?',
+    'Kirim jawaban berupa teks, atau ketik batal untuk berhenti.',
+    'Formulir dibatalkan.',
+  ]);
+});
+
+t('kb.confirm dan Menu: label bersih tanpa warna destruktif untuk batal', async () => {
+  const { kb, Menu } = require('..');
+  const rows = kb.confirm('ya', 'tidak').reply_markup.inline_keyboard[0];
+  assert.deepStrictEqual(rows[0], { text: 'Ya, lanjut', callback_data: 'ya', style: 'success' });
+  assert.deepStrictEqual(rows[1], { text: 'Tidak', callback_data: 'tidak' });
+  const menu = new Menu('m').back(undefined, 'utama');
+  const rendered = await menu.render({});
+  assert.strictEqual(rendered.inline_keyboard[0][0].text, 'Kembali');
+});
+
+
+t('wizard: definisi tidak bocor antar instance bot', async () => {
+  const a = buatBot(); const b = buatBot();
+  await boot(a.bot); await boot(b.bot);
+  a.bot.wizard('sama', { steps: [{ key: 'x', ask: 'Dari A?' }], done: (ans, ctx) => ctx.reply('A selesai') });
+  b.bot.wizard('sama', { steps: [{ key: 'x', ask: 'Dari B?' }], done: (ans, ctx) => ctx.reply('B selesai') });
+  await a.bot.handleUpdate(uMsg('/sama'));
+  await b.bot.handleUpdate(uMsg('/sama'));
+  await a.bot.handleUpdate(uMsg('jawaban'));
+  await b.bot.handleUpdate(uMsg('jawaban'));
+  assert.deepStrictEqual(texts(a.calls), ['Dari A?', 'A selesai']);
+  assert.deepStrictEqual(texts(b.calls), ['Dari B?', 'B selesai']);
+});
+
+
+t('wizard tidak menelan callback menu dan perintah lain', async () => {
+  const { bot, calls } = buatBot(); await boot(bot);
+  const hits = [];
+  bot.wizard('formx', { steps: [{ key: 'x', ask: 'Jawaban?' }], done: () => hits.push('done') });
+  bot.action('menu', (ctx) => { hits.push('menu'); return ctx.answerCallbackQuery(); });
+  bot.cmd('start', (ctx) => { hits.push('start'); return ctx.reply('mulai lagi'); });
+  await bot.handleUpdate(uMsg('/formx'));
+  await bot.handleUpdate({ update_id: ++uid, callback_query: { id: 'cbm', data: 'menu', from: USER, message: { message_id: 1, chat: CHAT, date: 1 } } });
+  await bot.handleUpdate(uMsg('/start'));
+  assert.deepStrictEqual(hits, ['menu', 'start']);
+});
+
+t('wizard: pertanyaan gagal terkirim tidak memajukan state', async () => {
+  let gagal = true;
+  const { bot, calls } = buatBot({
+    sendMessage: (payload) => {
+      if (gagal && payload.text === 'Pertanyaan B?') throw new Error('jaringan putus');
+      return { message_id: 99, ...payload };
+    },
+  });
+  await boot(bot);
+  const selesai = [];
+  bot.wizard('formy', {
+    steps: [{ key: 'a', ask: 'Pertanyaan A?' }, { key: 'b', ask: 'Pertanyaan B?' }],
+    done: (ans) => selesai.push(ans),
+  });
+  await bot.handleUpdate(uMsg('/formy'));
+  await bot.handleUpdate(uMsg('jawaban-a'));
+  gagal = false;
+  await bot.handleUpdate(uMsg('jawaban-a-lagi'));
+  await bot.handleUpdate(uMsg('jawaban-b'));
+  assert.deepStrictEqual(selesai, [{ a: 'jawaban-a-lagi', b: 'jawaban-b' }]);
+});
+
+t('webhook: update gagal diproses tidak ditandai duplikat, retry Telegram jalan', async () => {
+  const { Readable } = require('stream');
+  let attempts = 0;
+  const { bot } = buatBot({}, { onError: () => { throw new Error('onError ikut gagal'); } });
+  await boot(bot);
+  bot.on('message', () => { attempts++; if (attempts === 1) throw new Error('handler gagal'); });
+  const handler = bot.webhook({ awaitProcessing: true });
+  const call = async () => {
+    const req = Readable.from([Buffer.from(JSON.stringify({
+      update_id: 777, message: { message_id: 1, from: USER, chat: CHAT, date: 1, text: 'halo' },
+    }))]);
+    req.method = 'POST'; req.headers = {};
+    const res = { statusCode: 0, setHeader() {}, end() {} };
+    await handler(req, res);
+    return res.statusCode;
+  };
+  assert.strictEqual(await call(), 400);
+  assert.strictEqual(await call(), 200);
+  assert.strictEqual(attempts, 2);
+  assert.strictEqual(await call(), 200);
+  assert.strictEqual(attempts, 2, 'yang sudah sukses tetap didedupe');
+});
+
+t('launch ganda ditolak, stop melepas signal handler', async () => {
+  const { bot } = buatBot({
+    getUpdates: async () => { await new Promise((r) => setTimeout(r, 30)); return []; },
+  });
+  const before = process.listenerCount('SIGINT');
+  await bot.launch();
+  await assert.rejects(() => bot.launch(), /sudah berjalan/);
+  bot.stop();
+  await bot.runPromise;
+  assert.strictEqual(process.listenerCount('SIGINT'), before);
 });
 
 /* Kunci jumlah test: TOTAL baru diketahui setelah semua test terdaftar di atas. */

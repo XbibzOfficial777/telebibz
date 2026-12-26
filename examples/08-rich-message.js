@@ -29,6 +29,6 @@ bot.cmd('draft', async (ctx) => {
   await ctx.replyWithRichMessage(rich.markdown('**Jawaban final**\nSelesai diproses.'));
 });
 
-bot.cmd('privat', (ctx) => ctx.replyEphemeral('Pesan ini hanya terlihat oleh Anda.', ctx.from.id));
+bot.cmd('privat', (ctx) => ctx.replyEphemeral('Pesan ini hanya terlihat oleh kamu.', ctx.from.id));
 
 bot.launch();

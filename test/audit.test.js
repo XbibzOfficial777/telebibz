@@ -128,7 +128,7 @@ async function main() {
     assert.equal(reaction.p.message_id, 12);
   });
 
-  await test('Bot API 10.4 seluruh tipe Update diminta saat polling default', async () => {
+  await test('Bot API 10.5 seluruh tipe Update diminta saat polling default', async () => {
     let bot;
     let captured;
     const transport = async (method, payload) => {
@@ -388,11 +388,212 @@ async function main() {
     assert.equal(payload('editMessageText').rich_message.markdown, '**Rich**');
   });
 
-  await test('Seluruh 193 nama metode Bot API 10.4 lewat jalur callApi generic', async () => {
+
+  await test('throttler memberi jarak antar-start, bukan menserialisasi request', async () => {
+    const { throttler, autoRetry } = require('../lib/ratelimit');
+    const t = throttler({ perSecond: 1000 });
+    const slow = async () => { await new Promise((r) => setTimeout(r, 80)); return true; };
+    const started = Date.now();
+    await Promise.all([t(slow, 'sendMessage', {}), t(slow, 'sendMessage', {}), t(slow, 'sendMessage', {})]);
+    assert.ok(Date.now() - started < 170, 'tiga request 80ms tidak boleh antre serial 240ms');
+    // autoRetry hanya untuk 429, dan retry_after raksasa tidak ditunggu.
+    let tries = 0;
+    const bad = async () => { tries++; const e = new Error('bad'); e.error_code = 400; e.parameters = { retry_after: 0 }; throw e; };
+    await assert.rejects(() => autoRetry({ maxRetry: 3, baseDelayMs: 1 })(bad, 'sendMessage', {}));
+    assert.equal(tries, 1);
+    let tries429 = 0;
+    const limited = async () => { tries429++; const e = new Error('slow'); e.error_code = 429; e.parameters = { retry_after: 3600 }; throw e; };
+    await assert.rejects(() => autoRetry({ maxRetry: 3 })(limited, 'sendMessage', {}));
+    assert.equal(tries429, 1, 'retry_after di atas batas tidak boleh membuat handler menggantung');
+  });
+
+  await test('session onlyWhenChanged menyimpan mutasi nested (progres wizard)', async () => {
+    const { session } = require('../lib/session');
+    const store = new Map();
+    let writes = 0;
+    const storage = {
+      read: (k) => { const v = store.get(k); return v === undefined ? undefined : JSON.parse(v); },
+      write: (k, v) => { writes++; store.set(k, JSON.stringify(v)); },
+      delete: (k) => store.delete(k),
+    };
+    const mw = session({ initial: () => ({ wizard: { step: 0 } }), storage, onlyWhenChanged: true });
+    const mkCtx = () => ({ from: { id: 1 }, chat: { id: 2 } });
+    await mw(mkCtx(), async () => {});
+    const ctx = mkCtx();
+    await mw(ctx, async () => { ctx.session.wizard.step = 3; });
+    assert.equal(JSON.parse(store.get('1:2')).wizard.step, 3);
+    assert.equal(writes, 2);
+  });
+
+  await test('filter typo ditolak saat registrasi, bukan melebar diam-diam', async () => {
+    const c = new Composer();
+    assert.throws(() => c.on('message:photoo', () => {}), /filter/i);
+    assert.throws(() => c.on('mesage:text', () => {}), /filter/i);
+    assert.throws(() => c.on('chat_type:privat', () => {}), /filter/i);
+    assert.doesNotThrow(() => c.on(['message:photo', ':text', 'chat_type:private', 'callback_query:data'], () => {}));
+  });
+
+  await test('onion middleware multi-handler berurutan dan next tanpa await tetap ditunggu', async () => {
+    const c = new Composer();
+    const order = [];
+    c.on('message',
+      async (_ctx, next) => { order.push('a-before'); await next(); order.push('a-after'); },
+      async () => { order.push('b'); });
+    await c.run({ update: { message: { text: 'x', chat: { id: 1 } } } });
+    assert.deepEqual(order, ['a-before', 'b', 'a-after']);
+    const c2 = new Composer();
+    let downstreamDone = false;
+    c2.use((_ctx, next) => { next(); });
+    c2.use(async () => { await new Promise((r) => setTimeout(r, 20)); downstreamDone = true; });
+    await c2.run({ update: {} });
+    assert.equal(downstreamDone, true);
+  });
+
+  await test('broadcast: satu penerima gagal tidak menghentikan sisanya, chat_id tidak bisa dibajak payload', async () => {
+    const { broadcast } = require('../lib/broadcast');
+    const sent = [];
+    const api = { callApi: async (_m, p) => { sent.push(p); return true; } };
+    const hasil = await broadcast(api, [1, 2, 3], (id) => {
+      if (id === 2) throw new Error('gagal buat pesan');
+      return { text: 'halo', chat_id: 999 };
+    }, { delay: 0 });
+    assert.equal(hasil.terkirim, 2);
+    assert.equal(hasil.gagal, 1);
+    assert.deepEqual(sent.map((p) => p.chat_id), [1, 3]);
+  });
+
+  await test('Context reaction/paid-media punya chat+from, forward dari callback memakai message_id callback', async () => {
+    const { Context } = require('../lib/context');
+    const calls = [];
+    const api = { forwardMessage: async (...a) => { calls.push(a); return true; } };
+    const reaction = new Context({
+      update_id: 1,
+      message_reaction: { chat: { id: 7, type: 'supergroup' }, user: { id: 8 }, message_id: 3, date: 1, old_reaction: [], new_reaction: [] },
+    }, api);
+    assert.equal(reaction.chatId, 7);
+    assert.equal(reaction.from.id, 8);
+    const paid = new Context({
+      update_id: 2,
+      purchased_paid_media: { from: { id: 9 }, paid_media_payload: 'x' },
+    }, api);
+    assert.equal(paid.from.id, 9);
+    const cb = new Context({
+      update_id: 3,
+      callback_query: { id: 'q', data: 'x', from: { id: 8 }, message: { message_id: 44, chat: { id: 7 } } },
+    }, api);
+    await cb.forwardMessage(555);
+    assert.deepEqual(calls[0], [555, 7, 44, {}]);
+  });
+
+  await test('Menu id duplikat ditolak, submenu hilang memberi alert', async () => {
+    const { MenuContainer } = require('../lib/menus');
+    const mc = new MenuContainer();
+    mc.create('m');
+    assert.throws(() => mc.create('m'), /duplikat|sudah/i);
+    const { bot, calls } = (() => {
+      const list = [];
+      const b = new TeleBibz('123456:TESTTOKEN', { silent: true, transport: async (method, payload) => {
+        list.push({ method, payload });
+        if (method === 'getMe') return { id: 1, is_bot: true, first_name: 'T', username: 'tbot' };
+        return true;
+      } });
+      return { bot: b, calls: list };
+    })();
+    await bot.init();
+    const mc2 = new MenuContainer();
+    mc2.create('utama').submenu('Lanjut', 'tidak-ada');
+    bot.use(mc2);
+    await bot.handleUpdate({ update_id: 1, callback_query: { id: 'q1', data: 'utama|0', from: { id: 5 }, message: { message_id: 1, chat: { id: 5 } } } });
+    const ans = calls.find((c) => c.method === 'answerCallbackQuery');
+    assert.ok(ans && ans.payload.show_alert === true && /tidak/i.test(ans.payload.text));
+  });
+
+  await test('token tidak bocor lewat inspect/spread, typo metode API gagal dengan saran', async () => {
+    const util = require('node:util');
+    const api = makeApi('123456:RAHASIA-TOKEN', async () => true);
+    assert.ok(!util.inspect(api).includes('RAHASIA'));
+    assert.ok(!JSON.stringify({ ...api }).includes('RAHASIA'));
+    assert.throws(() => api.sendMesage({ chat_id: 1, text: 'x' }), /sendMessage/);
+    assert.equal(typeof api.sendMessage, 'function');
+  });
+
+  await test('keyboard/rich/link memvalidasi input yang pasti ditolak Telegram', async () => {
+    const { InlineKeyboard, btn, rich, botInviteLink } = require('..');
+    assert.doesNotThrow(() => new InlineKeyboard().row().text('A', 'a'));
+    assert.throws(() => btn('A', ''), /callback_data/);
+    assert.throws(() => btn('A', 'x'.repeat(65)), /callback_data/);
+    assert.throws(() => rich.html(), /html/i);
+    assert.throws(() => rich.markdown(null), /markdown/i);
+    assert.throws(() => botInviteLink('nama/bot'), /username/i);
+    assert.equal(botInviteLink('@tesbot'), 'https://t.me/botinvite/tesbot');
+  });
+
+  await test('File dari stream bisa dibaca ulang (retry tidak mengunggah file kosong)', async () => {
+    const f = new File(Readable.from(['halo']), 'a.txt');
+    assert.equal((await f.data()).toString(), 'halo');
+    assert.equal((await f.data()).toString(), 'halo');
+  });
+
+  await test('transport: null dipertahankan, toJSON dihormati, Buffer jadi lampiran, sirkular gagal jelas', async () => {
+    const received = [];
+    const server = http.createServer((req, res) => {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        received.push({ type: req.headers['content-type'], body: Buffer.concat(chunks).toString() });
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, result: true }));
+      });
+    });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const transport = createTransport('123456:TESTTOKEN', { apiRoot: `http://127.0.0.1:${server.address().port}` });
+      await transport('editMessageCaption', { chat_id: 1, message_id: 2, caption: null, reply_markup: { toJSON: () => ({ inline_keyboard: [] }) } });
+      assert.deepEqual(JSON.parse(received[0].body), { chat_id: 1, message_id: 2, caption: null, reply_markup: { inline_keyboard: [] } });
+      await transport('sendPhoto', { chat_id: 1, photo: Buffer.from('gambar') });
+      assert.match(received[1].type, /multipart\/form-data/);
+      assert.match(received[1].body, /gambar/);
+      const circular = { chat_id: 1 }; circular.self = circular;
+      await assert.rejects(() => transport('sendMessage', circular), /sirkular|circular/i);
+    } finally { server.close(); }
+  });
+
+  await test('download gagal tidak meninggalkan file parsial', async () => {
+    const { createDownloader } = require('../lib/net');
+    const server = http.createServer((_req, res) => { res.writeHead(200); res.end(Buffer.alloc(4096)); });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const dest = path.join(os.tmpdir(), `telebibz-dl-${process.pid}.bin`);
+    try {
+      const dl = createDownloader('123456:TESTTOKEN', { apiRoot: `http://127.0.0.1:${server.address().port}` });
+      await assert.rejects(() => dl('docs/a.bin', dest, { maxBytes: 100 }));
+      await assert.rejects(() => fs.stat(dest), /ENOENT/);
+    } finally { server.close(); await fs.rm(dest, { force: true }); }
+  });
+
+  await test('pollLoop berhenti cepat saat stop di tengah sleep retry_after', async () => {
+    let stop = false;
+    const api = { callApi: async () => { const e = new Error('slow'); e.error_code = 429; e.parameters = { retry_after: 30 }; throw e; } };
+    const started = Date.now();
+    const loop = pollLoop({ api, handleUpdate: async () => {}, allowedUpdates: ['message'], shouldStop: () => stop });
+    setTimeout(() => { stop = true; }, 60);
+    await loop;
+    assert.ok(Date.now() - started < 2000);
+  });
+
+  await test('label Menu dinamis mengikuti keadaan saat render', async () => {
+    const { Menu } = require('../lib/menus');
+    let aktif = true;
+    const menu = new Menu('dinamis').text(() => `Notifikasi: ${aktif ? 'Aktif' : 'Nonaktif'}`, () => {});
+    assert.equal((await menu.render({})).inline_keyboard[0][0].text, 'Notifikasi: Aktif');
+    aktif = false;
+    assert.equal((await menu.render({})).inline_keyboard[0][0].text, 'Notifikasi: Nonaktif');
+  });
+
+  await test('Seluruh 194 nama metode Bot API 10.5 lewat jalur callApi generic', async () => {
     const { TELEGRAM_API_METHODS } = require('..');
     const calls = [];
     const api = makeApi('123456:TESTTOKEN', async (method, payload) => { calls.push([method, payload]); return true; });
-    assert.equal(TELEGRAM_API_METHODS.length, 193);
+    assert.equal(TELEGRAM_API_METHODS.length, 194);
     assert.equal(new Set(TELEGRAM_API_METHODS).size, TELEGRAM_API_METHODS.length, 'registry tidak boleh berisi duplikat');
     const methodTypes = await fs.readFile(path.join(__dirname, '../types/telegram-bot-api/methods.d.ts'), 'utf8');
     const declaredMethods = [...methodTypes.matchAll(/^ {4}([A-Za-z0-9_]+)\(/gm)].map((match) => match[1]);
@@ -400,8 +601,8 @@ async function main() {
     await Promise.all(TELEGRAM_API_METHODS.map((method) => api.callApi(method, {})));
     assert.deepEqual(calls.map(([method]) => method).sort(), [...TELEGRAM_API_METHODS].sort());
     for (const method of ['sendWidget', 'sendSharedWidget', 'answerWidgetQuery', 'editMessageWidgetData',
-      'editSharedWidgetData', 'getUniqueGift', 'deleteBusinessAccountGift', 'getChatShareThemeBackdrops']) {
-      assert.ok(TELEGRAM_API_METHODS.includes(method), `${method} (Bot API 10.4) belum terdaftar`);
+      'editSharedWidgetData', 'getUniqueGift', 'deleteBusinessAccountGift', 'getChatShareThemeBackdrops', 'setMySettings']) {
+      assert.ok(TELEGRAM_API_METHODS.includes(method), `${method} (Bot API 10.4/10.5) belum terdaftar`);
     }
     for (const method of ['sendRichMessage', 'sendRichMessageDraft', 'editEphemeralMessageText', 'answerGuestQuery', 'setManagedBotAccessSettings']) {
       assert.ok(TELEGRAM_API_METHODS.includes(method), `${method} belum terdaftar`);

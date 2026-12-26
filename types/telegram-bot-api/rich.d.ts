@@ -750,7 +750,7 @@ export interface RichBlockExpandableBlockQuotation {
     /** Type of the block, always “expandable_blockquote” */
     type: "expandable_blockquote";
     /** Content of the block */
-    text: RichText;
+    blocks: RichBlock[];
     /** Credit of the block */
     credit?: RichText;
 }
@@ -999,7 +999,7 @@ export interface InputRichBlockListItem<F> {
 - InputRichBlockVoiceNote
 - InputRichBlockButtons
 - InputRichBlockThinking */
-export type InputRichBlock<F> = InputRichBlockParagraph | InputRichBlockSectionHeading | InputRichBlockPreformatted | InputRichBlockFooter | InputRichBlockDivider | InputRichBlockMathematicalExpression | InputRichBlockAnchor | InputRichBlockList<F> | InputRichBlockBlockQuotation<F> | InputRichBlockExpandableBlockQuotation | InputRichBlockPullQuotation | InputRichBlockCollage<F> | InputRichBlockSlideshow<F> | InputRichBlockTable | InputRichBlockDetails<F> | InputRichBlockMap | InputRichBlockAnimation<F> | InputRichBlockAudio<F> | InputRichBlockDocument<F> | InputRichBlockPhoto<F> | InputRichBlockVideo<F> | InputRichBlockVoiceNote<F> | InputRichBlockButtons | InputRichBlockThinking;
+export type InputRichBlock<F> = InputRichBlockParagraph | InputRichBlockSectionHeading | InputRichBlockPreformatted | InputRichBlockFooter | InputRichBlockDivider | InputRichBlockMathematicalExpression | InputRichBlockAnchor | InputRichBlockList<F> | InputRichBlockBlockQuotation<F> | InputRichBlockExpandableBlockQuotation<F> | InputRichBlockPullQuotation | InputRichBlockCollage<F> | InputRichBlockSlideshow<F> | InputRichBlockTable | InputRichBlockDetails<F> | InputRichBlockMap | InputRichBlockAnimation<F> | InputRichBlockAudio<F> | InputRichBlockDocument<F> | InputRichBlockPhoto<F> | InputRichBlockVideo<F> | InputRichBlockVoiceNote<F> | InputRichBlockButtons | InputRichBlockThinking;
 /** A text paragraph, corresponding to the HTML tag \<p>. */
 export interface InputRichBlockParagraph {
     /** Type of the block, always “paragraph” */
@@ -1068,11 +1068,11 @@ export interface InputRichBlockBlockQuotation<F> {
     credit?: RichText;
 }
 /** A block quotation, corresponding to the HTML tag \<blockquote> with custom attribute "collapsed". */
-export interface InputRichBlockExpandableBlockQuotation {
+export interface InputRichBlockExpandableBlockQuotation<F> {
     /** Type of the block, always “expandable_blockquote” */
     type: "expandable_blockquote";
     /** Content of the block */
-    text: RichText;
+    blocks: InputRichBlock<F>[];
     /** Credit of the block */
     credit?: RichText;
 }

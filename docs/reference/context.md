@@ -13,13 +13,14 @@ Satu instance `Context` dibuat untuk setiap update lalu diberikan kepada middlew
 | --- | --- |
 | `ctx.update` | Update Telegram mentah. |
 | `ctx.api` | API client untuk method Bot API. |
-| `ctx.me` | Informasi bot setelah inisialisasi. |
+| `ctx.me` | `BotFullInfo` bot setelah inisialisasi. |
 | `ctx.msg` | Pesan yang terkait dengan update jika tersedia. |
 | `ctx.chat`, `ctx.from` | Chat dan pengirim terkait jika tersedia. |
 | `ctx.chatId`, `ctx.msgId` | ID chat dan pesan yang relevan. |
 | `ctx.match` | Teks setelah command yang cocok dengan `bot.cmd()`. |
 | `ctx.session` | Data state untuk key session yang dikonfigurasi. |
 | `ctx.guestQueryId` | ID guest query jika tersedia pada update. |
+| `ctx.writeAccessAllowed`, `ctx.inviter` | Service message akses tulis dan owner pengundang, bila tersedia (Bot API 10.5). |
 
 ## Pesan
 

@@ -13,13 +13,14 @@ TeleBibz creates one `Context` for each update and passes it to matched middlewa
 | --- | --- |
 | `ctx.update` | The original Telegram Update. |
 | `ctx.api` | API client for Bot API methods. |
-| `ctx.me` | Bot identity after initialization. |
+| `ctx.me` | Bot `BotFullInfo` after initialization. |
 | `ctx.msg` | Message associated with the update, when present. |
 | `ctx.chat`, `ctx.from` | Associated chat and sender, when present. |
 | `ctx.chatId`, `ctx.msgId` | Relevant chat and message IDs. |
 | `ctx.match` | Text captured after a command matched by `bot.cmd()`. |
 | `ctx.session` | State for the configured session key. |
 | `ctx.guestQueryId` | Guest query ID, when included in the update. |
+| `ctx.writeAccessAllowed`, `ctx.inviter` | Write-access service message and inviting owner, when present (Bot API 10.5). |
 
 ## Messages
 

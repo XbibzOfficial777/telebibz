@@ -35,10 +35,10 @@ bot.cmd('widget', async (ctx) => {
   const msg = await ctx.replyWithWidget(html('Semua sistem normal'), {
     width: 320,
     height: 120,
-    caption: 'Diperbarui otomatis',
+    caption: 'Tekan Perbarui untuk memuat data terbaru',
     allow_queries: true,   // izinkan widget memanggil bot
     is_shared: false,      // true → bisa dikirim ulang via widget_id
-    reply_markup: kb.markup([[btn('🔄 Perbarui', 'widget:refresh', 'primary')]]),
+    reply_markup: kb.markup([[btn('Perbarui', 'widget:refresh', 'primary')]]),
   });
   sentMessageId = msg.message_id;
 });

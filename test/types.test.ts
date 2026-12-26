@@ -21,6 +21,24 @@ bot.api.callApi('sendRichMessage', { chat_id: 42, rich_message: message });
 bot.api.callApi('sendMessageDraft', { chat_id: 42, draft_id: 1, text: 'Draft', can_stop: true });
 bot.api.callApi('sendLivePhoto', { chat_id: 42, live_photo: 'video-id', photo: 'photo-id' });
 
+// Bot API 10.5: setMySettings, BotFullInfo, expandable quote blocks.
+void bot.setMySettings({ supports_inline_queries: true, callback_query_mode: 'auto', inline_feedback_share_denominator: 10 });
+// @ts-expect-error callback_query_mode hanya menerima default/auto/inline.
+void bot.setMySettings({ callback_query_mode: 'sometimes' });
+void bot.api.callApi('setMySettings', { has_topic_sidebar: true });
+async function checkBotInfo() {
+  const me = await bot.init();
+  const usernames: string[] | undefined = me.active_usernames;
+  const placeholder: string | undefined = me.inline_query_placeholder;
+  void usernames; void placeholder;
+}
+void checkBotInfo;
+const expandable: TelegramTypes.InputRichBlock<string> = {
+  type: 'expandable_blockquote',
+  blocks: [{ type: 'paragraph', text: 'isi' }],
+};
+void expandable;
+
 const method: TelegramMethodName = 'answerGuestQuery';
 const payload: TelegramMethodPayload<'answerGuestQuery'> = {
   guest_query_id: 'guest-query-id',
@@ -44,7 +62,7 @@ const block: RichBlock = { type: 'paragraph', text: 'Typed by the vendored Teleg
 void block;
 
 // Invalid parameters must remain rejected by method-specific TypeScript typing.
-// @ts-expect-error sendRichMessage requires chat_id and rich_message, not text.
+// @ts-expect-error sendRichMessage requires rich_message, not text.
 bot.api.callApi('sendRichMessage', { chat_id: 42, text: 'not a rich message' });
 // @ts-expect-error method name must exist in the official Bot API method schema.
 bot.api.callApi('sendNotARealMethod', {});

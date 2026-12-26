@@ -1296,6 +1296,8 @@ export interface WriteAccessAllowed {
     web_app_name?: string;
     /** True, if the access was granted when the bot was added to the attachment or side menu */
     from_attachment_menu?: boolean;
+    /** The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link https://t.me/botinvite/<bot_username>. */
+    inviter?: User;
 }
 /** Describes a service message about a change in the price of direct messages sent to a channel chat. */
 export interface DirectMessagePriceChanged {

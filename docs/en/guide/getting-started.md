@@ -5,7 +5,7 @@ description: Install TeleBibz and run your first Telegram bot.
 
 # Getting started
 
-This guide creates a bot that replies to `/start` and greeting text. You need Node.js **18 or later**, npm, and a bot token from [@BotFather](https://t.me/BotFather).
+This guide creates a bot that replies to `/start` and greeting text. You need Node.js **20 or later**, npm, and a bot token from [@BotFather](https://t.me/BotFather).
 
 ## 1. Create a bot and get a token
 

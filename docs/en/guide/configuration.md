@@ -51,3 +51,5 @@ const bot = new TeleBibz(token);
 ```
 
 The current package uses CommonJS, so JavaScript examples use `require`. TypeScript declarations are included; see the [TypeScript guide](/en/reference/typescript).
+
+Telegram-managed settings—inline mode, groups, topics, and callback mode—are configured separately with [`bot.setMySettings()`](/en/guide/bot-settings).

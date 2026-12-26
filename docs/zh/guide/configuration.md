@@ -51,3 +51,5 @@ const bot = new TeleBibz(token);
 ```
 
 当前软件包使用 CommonJS，因此 JavaScript 示例采用 `require`。软件包附带 TypeScript 声明，详见 [TypeScript 指南](/zh/reference/typescript)。
+
+由 Telegram 管理的设置（inline 模式、群组、话题和 callback 模式）通过 [`bot.setMySettings()`](/zh/guide/bot-settings) 单独配置。

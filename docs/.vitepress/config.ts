@@ -13,12 +13,12 @@ const siteLogo = fromGitHubActions
   ? {
       light: `${rawAsset}/telebibz-logo.png`,
       dark: `${rawAsset}/telebibz-logo-dark.png`,
-      alt: 'TeleBibz — Telegram Bot API library',
+      alt: '',
     }
   : {
       light: '/telebibz-logo.png',
       dark: '/telebibz-logo-dark.png',
-      alt: 'TeleBibz — Telegram Bot API library',
+      alt: '',
     }
 const favicon = fromGitHubActions
   ? `${rawAsset}/telebibz-symbol.png`
@@ -58,7 +58,8 @@ const sidebarId = [
     { text: 'Wizard', link: '/guide/wizard' },
     { text: 'File & session', link: '/guide/files-sessions' },
     { text: 'Rich Messages', link: '/guide/rich-messages' },
-    { text: 'Widget HTML (Bot API 10.4)', link: '/guide/widgets' },
+    { text: 'Widget HTML', link: '/guide/widgets' },
+    { text: 'Pengaturan bot (Bot API 10.5)', link: '/guide/bot-settings' },
     { text: 'Inline mode & broadcast', link: '/guide/inline-broadcast' },
     { text: 'Rate limit & error', link: '/guide/reliability' },
     { text: 'Pemecahan masalah', link: '/guide/troubleshooting' },
@@ -97,7 +98,8 @@ const sidebarEn = [
     { text: 'Wizard forms', link: '/en/guide/wizard' },
     { text: 'Files and sessions', link: '/en/guide/files-sessions' },
     { text: 'Rich Messages', link: '/en/guide/rich-messages' },
-    { text: 'HTML widgets (Bot API 10.4)', link: '/en/guide/widgets' },
+    { text: 'HTML widgets', link: '/en/guide/widgets' },
+    { text: 'Bot settings (Bot API 10.5)', link: '/en/guide/bot-settings' },
     { text: 'Inline mode and broadcast', link: '/en/guide/inline-broadcast' },
     { text: 'Rate limits and errors', link: '/en/guide/reliability' },
     { text: 'Troubleshooting', link: '/en/guide/troubleshooting' },
@@ -137,7 +139,8 @@ const sidebarZh = [
     { text: 'Wizard 表单', link: '/zh/guide/wizard' },
     { text: '文件与会话', link: '/zh/guide/files-sessions' },
     { text: 'Rich Messages', link: '/zh/guide/rich-messages' },
-    { text: 'HTML Widget（10.4）', link: '/zh/guide/widgets' },
+    { text: 'HTML Widget', link: '/zh/guide/widgets' },
+    { text: '机器人设置（Bot API 10.5）', link: '/zh/guide/bot-settings' },
     { text: 'Inline 与群发', link: '/zh/guide/inline-broadcast' },
     { text: '速率限制与错误', link: '/zh/guide/reliability' },
     { text: '故障排查', link: '/zh/guide/troubleshooting' },
@@ -204,7 +207,7 @@ const themeEn = {
     { text: 'Guides', link: '/en/guide/getting-started' },
     { text: 'Reference', items: [
       { text: 'Bot API', link: '/en/reference/api' },
-      { text: 'Methods & parameters (185)', link: '/en/reference/methods' },
+      { text: 'Methods & parameters (194)', link: '/en/reference/methods' },
     ] },
     { text: 'Examples', link: '/en/examples' },
     versionMenu(`v${pkg.version}`),
@@ -232,7 +235,7 @@ const themeZh = {
     { text: '指南', link: '/zh/guide/getting-started' },
     { text: '参考', items: [
       { text: 'Bot API', link: '/zh/reference/api' },
-      { text: '方法与参数（185）', link: '/zh/reference/methods' },
+      { text: '方法与参数（194）', link: '/zh/reference/methods' },
     ] },
     { text: '示例', link: '/zh/examples' },
     versionMenuZh,
@@ -260,7 +263,7 @@ const themeId = {
     { text: 'Panduan', link: '/guide/getting-started' },
     { text: 'Referensi', items: [
       { text: 'Bot API', link: '/reference/api' },
-      { text: 'Metode & parameter (185)', link: '/reference/methods' },
+      { text: 'Metode & parameter (194)', link: '/reference/methods' },
     ] },
     { text: 'Contoh', link: '/examples' },
     versionMenu(`v${pkg.version}`),
@@ -296,7 +299,7 @@ export default defineConfig({
     server: { allowedHosts: true },
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#1d292f' }],
+    ['meta', { name: 'theme-color', content: '#1c2a26' }],
     ['meta', { property: 'og:title', content: 'TeleBibz — Telegram Bot API' }],
     ['meta', { property: 'og:description', content: 'Documentation for the TeleBibz Node.js library.' }],
     ['link', { rel: 'icon', type: 'image/png', href: favicon }],

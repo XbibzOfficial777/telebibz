@@ -5,9 +5,9 @@ description: TeleBibz Bot API 方法及其 payload 字段、类型、必填状�
 
 # Bot API 方法列表
 
-TeleBibz 注册表包含 **193 个方法名称**。本索引由仓库注册表和 Bot API 声明生成。
+TeleBibz 注册表包含 **194 个方法名称**。本索引由仓库注册表和 Bot API 声明生成。
 
-> 本索引包含 **193 个方法**和 **1000 个 payload 参数**。字段以 package 声明为准；最新权限规则和限制仍以 Telegram 为准。
+> 本索引包含 **194 个方法**和 **1015 个 payload 参数**。字段以 package 声明为准；最新权限规则和限制仍以 Telegram 为准。
 
 > 方法名称不代表请求一定可用。实际调用仍受 Telegram 权限、聊天上下文、更新类型和接口限制约束。
 
@@ -84,7 +84,7 @@ Use this method to send text messages. On success, the sent Message is returned.
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -119,7 +119,7 @@ Use this method to send rich messages. If the message contains a block with a me
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -334,7 +334,7 @@ Use this method to send photos. On success, the sent Message is returned.
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -371,7 +371,7 @@ Use this method to send live photos. On success, the sent Message is returned.
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target channel (in the format @channelusername) |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target channel (in the format @channelusername) |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -408,7 +408,7 @@ Use this method to send audio files, if you want Telegram clients to display the
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -447,7 +447,7 @@ Use this method to send general files. On success, the sent Message is returned.
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -484,7 +484,7 @@ Use this method to send video files, Telegram clients support MPEG4 videos (othe
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -528,7 +528,7 @@ Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without s
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -569,7 +569,7 @@ Use this method to send audio files, if you want Telegram clients to display the
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -605,7 +605,7 @@ Use this method to send video messages. On success, the sent Message is returned
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -704,7 +704,7 @@ Use this method to send point on the map. On success, the sent Message is return
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -770,7 +770,7 @@ Use this method to send information about a venue. On success, the sent Message 
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -809,7 +809,7 @@ Use this method to send phone contacts. On success, the sent Message is returned
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -1278,7 +1278,7 @@ Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On
 | 字段 | 状态 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | <code>business_connection_id</code> | 可选 | <code>string</code> | Unique identifier of the business connection on behalf of which the message will be sent |
-| <code>chat_id</code> | 必填 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
+| <code>chat_id</code> | 可选 | <code>number &#124; string</code> | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format &#96;@username&#96; |
 | <code>message_thread_id</code> | 可选 | <code>number</code> | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | <code>direct_messages_topic_id</code> | 可选 | <code>number</code> | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | <code>ephemeral_message_parameters</code> | 可选 | <code>EphemeralMessageParameters</code> | An object containing the parameters of the ephemeral message to send |
@@ -3876,6 +3876,7 @@ Use this method to get data for high score tables. Will return the score of the 
 - [replaceManagedBotToken](#replacemanagedbottoken)
 - [getManagedBotAccessSettings](#getmanagedbotaccesssettings)
 - [setManagedBotAccessSettings](#setmanagedbotaccesssettings)
+- [setMySettings](#setmysettings)
 - [setMyCommands](#setmycommands)
 - [deleteMyCommands](#deletemycommands)
 - [getMyCommands](#getmycommands)
@@ -4172,6 +4173,39 @@ Use this method to change the access settings of a managed bot. Returns True on 
 | <code>user_id</code> | 必填 | <code>number</code> | User identifier of the managed bot whose access settings will be changed |
 | <code>is_access_restricted</code> | 必填 | <code>boolean</code> | Pass True if only selected users can access the bot. The bot's owner can always access it. |
 | <code>added_user_ids</code> | 可选 | <code>number[]</code> | A list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if is_access_restricted is False. |
+
+:::
+
+<span id="setmysettings" aria-hidden="true"></span>
+::: details setMySettings · 15 个字段
+
+**Telegram 文档:** [setMySettings](https://core.telegram.org/bots/api#setmysettings)
+
+Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+
+- 参数: `TelegramMethodArguments<'setMySettings'>`
+- Payload: 必需
+- 返回值: `Promise<TelegramMethodResult<'setMySettings'>>`
+
+**Payload 参数:**
+
+| 字段 | 状态 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| <code>supports_inline_queries</code> | 可选 | <code>boolean</code> | Pass True to enable inline mode for the bot or False to disable it |
+| <code>inline_query_placeholder</code> | 可选 | <code>string</code> | New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder. |
+| <code>needs_inline_query_location</code> | 可选 | <code>boolean</code> | Pass True to request the location of the user with every inline query to the bot or False to stop requesting it |
+| <code>inline_feedback_share_denominator</code> | 可选 | <code>0 &#124; 1 &#124; 10 &#124; 100 &#124; 1000</code> | Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results. |
+| <code>can_join_groups</code> | 可选 | <code>boolean</code> | Pass True to allow adding the bot to groups or False to disallow it |
+| <code>can_read_all_group_messages</code> | 可选 | <code>boolean</code> | Pass True to disable privacy mode for the bot or False to enable it |
+| <code>can_connect_to_business</code> | 可选 | <code>boolean</code> | Pass True to allow connecting the bot to user accounts to manage them or False to disallow it |
+| <code>can_manage_bots</code> | 可选 | <code>boolean</code> | Pass True to allow creating other bots that will be controlled by the bot or False to disallow it |
+| <code>supports_guest_queries</code> | 可选 | <code>boolean</code> | Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them |
+| <code>supports_join_request_queries</code> | 可选 | <code>boolean</code> | Pass True to allow assigning the bot to process join request queries or False to disallow it |
+| <code>has_topics_enabled</code> | 可选 | <code>boolean</code> | Pass True to enable forum topic mode in private chats with the bot or False to disable it |
+| <code>allows_users_to_create_topics</code> | 可选 | <code>boolean</code> | Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it |
+| <code>has_topic_sidebar</code> | 可选 | <code>boolean</code> | Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar |
+| <code>can_communicate_with_bots</code> | 可选 | <code>boolean</code> | Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it |
+| <code>callback_query_mode</code> | 可选 | <code>"default" &#124; "auto" &#124; "inline"</code> | Mode in which the bot receives callback queries from buttons in messages sent by the bot: "default" (the field message is always used), "auto" (inline_message_id is used instead of message if the message is inaccessible to the bot), or "inline" (inline_message_id is always used instead of message) |
 
 :::
 
@@ -4631,7 +4665,7 @@ Use this method to get current webhook status. Requires no parameters. On succes
 
 **Telegram 文档:** [getMe](https://core.telegram.org/bots/api#getme)
 
-A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
 
 - 参数: `TelegramMethodArguments<'getMe'>`
 - Payload: 无

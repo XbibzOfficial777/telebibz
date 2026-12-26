@@ -112,7 +112,7 @@ Custom emoji require a real Telegram custom emoji ID. Alternative text is an acc
 | --- | --- | --- |
 | Text | `paragraph(text)`, `heading(text, size)`, `pre(text, language)`, `footer(text)`, `divider()` | Heading sizes range from 1 to 6; `pre` can specify a language. |
 | Math and anchors | `mathBlock(expression)`, `anchor(name)` | Math block and anchor target. |
-| Lists and quotes | `list(items)`, `quote(blocks, credit)`, `expandableQuote(text, credit)`, `pullQuote(text, credit)` | List items can be strings or structured items; quotes may contain nested blocks. |
+| Lists and quotes | `list(items)`, `quote(blocks, credit)`, `expandableQuote(blocksOrText, credit)`, `pullQuote(text, credit)` | List items can be strings or structured items; quotes may contain nested blocks. |
 | Tables and disclosure | `table(cells, options)`, `details(summary, blocks, open)` | Tables support `bordered`, `striped`, `compact`, and `caption`; details can be open by default. |
 | Map | `map(location, zoom, width, height, caption, credit)` | `location` has the shape `{ latitude, longitude }`. |
 | Media | `animation(media, caption)`, `audio(media, caption)`, `document(media, caption)`, `photo(media, caption)`, `video(media, caption)`, `voiceNote(media, caption)` | Accept `InputMedia*` objects and support multipart uploads. |
@@ -237,7 +237,7 @@ Guest queries require a `guest_query_id` from an actual Telegram update. For an 
 
 ## Bot API access and types
 
-The TeleBibz registry recognizes **193 method names** in this release and provides payload types for `api.callApi()` and `api.raw()` in TypeScript. The runtime proxy can also access a newly added method by name, but dynamic JavaScript proxy calls do not validate the payload automatically.
+The TeleBibz registry recognizes **194 method names** in this release and provides payload types for `api.callApi()` and `api.raw()` in TypeScript. The runtime proxy exposes the 194 registered method names; unknown names fail with a spelling suggestion. Custom methods remain available through `api.callApi()`.
 
 ```js
 await ctx.api.callApi('sendRichMessage', {
@@ -246,15 +246,15 @@ await ctx.api.callApi('sendRichMessage', {
 });
 ```
 
-Exported types include `TelegramMethodName`, `TelegramMethodPayload<M>`, `TelegramMethodResult<M>`, `TelegramApiMethods`, `TelegramApiPayloads`, and the `TelegramTypes` namespace. See [TypeScript](/en/reference/typescript) and the [193-method list](/en/reference/methods). Types do not guarantee that every method can succeed in a live request; some require a real update, admin rights, a purchase, or a particular chat context.
+Exported types include `TelegramMethodName`, `TelegramMethodPayload<M>`, `TelegramMethodResult<M>`, `TelegramApiMethods`, `TelegramApiPayloads`, and the `TelegramTypes` namespace. See [TypeScript](/en/reference/typescript) and the [194-method list](/en/reference/methods). Types do not guarantee that every method can succeed in a live request; some require a real update, admin rights, a purchase, or a particular chat context.
 
 ## Payload limits, errors, and validation
 
-The bundled Bot API 10.4 schema records these Rich Message limits: **32,768 UTF-8 characters**, **500 blocks** including nested blocks, **16 nesting levels**, **50 media attachments**, and **20 table columns**. Map blocks allow zoom 0–24 and width/height 0–10,000; button blocks contain 1–8 buttons. Telegram can change these limits, so check the official documentation before building large payloads.
+The bundled Bot API 10.5 schema records these Rich Message limits: **32,768 UTF-8 characters**, **500 blocks** including nested blocks, **16 nesting levels**, **50 media attachments**, and **20 table columns**. Map blocks allow zoom 0–24 and width/height 0–10,000; button blocks contain 1–8 buttons. Telegram can change these limits, so check the official documentation before building large payloads.
 
 - `RICH_MESSAGE_VIDEO_INVALID`: try MP4 for a Rich animation block.
 - `BOT_NOT_ADMIN`: check bot permissions and method eligibility; this does not always indicate invalid JSON.
 - `chat not found`: a private recipient may need to open the bot and press **Start** first.
 - Upload error: check the path or stream, MIME type, file size, and `File`/`InputFile` usage.
 
-For API verification results and live-test caveats, see the [repository verification report](https://github.com/XbibzOfficial777/telebibz/blob/main/VERIFIKASI-MENDALAM.md). Not all 193 methods were tested live; payments, admin rights, user events, and interactive actions require a real setup.
+For API verification results and live-test caveats, see the [repository verification report](https://github.com/XbibzOfficial777/telebibz/blob/main/VERIFIKASI-MENDALAM.md). Not all 194 methods were tested live; payments, admin rights, user events, and interactive actions require a real setup.

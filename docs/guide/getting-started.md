@@ -5,7 +5,7 @@ description: Pasang TeleBibz dan jalankan bot Telegram pertamamu.
 
 # Mulai cepat
 
-Dalam beberapa menit, kita akan membuat bot yang membalas `/start` dan teks sapaan. Kamu perlu Node.js **18 atau lebih baru**, npm, dan token bot dari [@BotFather](https://t.me/BotFather).
+Dalam beberapa menit, kita akan membuat bot yang membalas `/start` dan teks sapaan. Kamu perlu Node.js **20 atau lebih baru**, npm, dan token bot dari [@BotFather](https://t.me/BotFather).
 
 ## 1. Buat bot dan ambil token
 

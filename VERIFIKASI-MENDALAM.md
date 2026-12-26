@@ -1,5 +1,7 @@
 # Verifikasi Mendalam telebibz
 
+> Catatan historis. Laporan di bawah mendokumentasikan verifikasi rilis 3.2.x / Bot API 10.4 dan tidak diubah retroaktif. Rilis 3.3.0 memperbarui library ke Bot API 10.5 (194 metode, 1.015 parameter) dengan 93 pemeriksaan offline; ringkasannya ada di `CHANGELOG.md`. `setMySettings` belum diuji live dengan token bot sungguhan pada rilis 3.3.0.
+
 **Tanggal audit:** 2026-09-28  
 **Versi repo:** 3.2.0  
 **Runtime yang diuji:** Node.js v20.20.2  

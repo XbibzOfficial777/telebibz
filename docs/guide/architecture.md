@@ -11,7 +11,6 @@ TeleBibz memisahkan alur masuk (Telegram update), pemrosesan middleware, context
 
 <WorkflowCanvas flow="telebibz" locale="id" />
 
-Seret node untuk menyusun ulang peta, lalu pilih node untuk melihat tanggung jawabnya. Diagram merangkum jalur utama; cabang error dan kebijakan deployment dijelaskan di bab terkait.
 
 Transport bawaan memakai Axios untuk request JSON dan multipart. Dependency/transport detail dapat berubah antarversi, jadi baca `package.json` repository untuk versi yang sedang dipakai.
 
