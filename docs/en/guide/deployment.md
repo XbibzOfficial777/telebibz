@@ -31,7 +31,7 @@ If `silent: true` or launch options disable signal handlers, install your own. R
 
 ## Webhook on a Node.js server
 
-`bot.webhook()` returns a Node.js request handler that accepts Telegram update POSTs and checks the configured secret token:
+`bot.webhook()` returns a Node.js request handler that accepts Telegram update POSTs and requires and checks the configured secret token:
 
 ```js
 const http = require('node:http');

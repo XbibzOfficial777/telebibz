@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: auto-publish-main
@@ -17,15 +17,18 @@ jobs:
   release:
     if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip release]')) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     environment: npm-release
     steps:
       - name: Checkout source
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -40,6 +43,10 @@ jobs:
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
             echo "::error::Missing NPM_TOKEN secret. Add it to the npm-release environment or repository Actions secrets."
+            exit 1
+          fi
+          if ! npm whoami --registry=https://registry.npmjs.org >/dev/null; then
+            echo "::error::NPM_TOKEN is invalid or expired. Replace it with a token that can publish @xbibzlibrary/telebibz."
             exit 1
           fi
 
@@ -61,9 +68,10 @@ jobs:
           };
           const current = parse(process.env.CURRENT_VERSION);
           const latest = parse(process.env.LATEST_VERSION);
-          const base = current.reduce((cmp, part, i) => cmp || Math.sign(part - latest[i]), 0) >= 0 ? current : latest;
-          base[2]++;
-          process.stdout.write(base.join('.'));
+          const cmp = current.reduce((result, part, i) => result || Math.sign(part - latest[i]), 0);
+          const next = cmp > 0 ? current : [...latest];
+          if (cmp <= 0) next[2]++;
+          process.stdout.write(next.join('.'));
           NODE
           )
           npm version "$next" --no-git-tag-version
@@ -84,7 +92,7 @@ jobs:
       - name: Verify package and dependencies
         run: |
           npm pack --dry-run
-          npm audit --audit-level=high --omit=dev
+          npm audit --audit-level=low --omit=dev
 
       - name: Verify release version is unused
         env:
@@ -105,8 +113,9 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Commit version and create tag
+      - name: Commit version, tag, and create release
         env:
+          GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
@@ -115,11 +124,7 @@ jobs:
           git add package.json package-lock.json
           git commit -m "chore(release): v$RELEASE_VERSION [skip release]"
           git tag -a "v$RELEASE_VERSION" -m "Release v$RELEASE_VERSION"
+          gh auth setup-git
           git push origin HEAD:main
           git push origin "v$RELEASE_VERSION"
-
-      - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "v$RELEASE_VERSION" --generate-notes --title "telebibz v$RELEASE_VERSION"
+          gh release create "v$RELEASE_VERSION" --generate-notes --title "telebibz v$RELEASE_VERSION"

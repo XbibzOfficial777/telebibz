@@ -104,13 +104,16 @@ export interface WizardDef {
 export type DownloadDest = string | { write(chunk: any): unknown };
 
 export interface DownloadOptions {
-  /** Batas ukuran file yang diterima (byte). Default: tanpa batas. */
+  /** Batas ukuran file yang diterima (byte). Default: 100 MB. */
   maxBytes?: number;
   /** Timeout unduhan dalam ms. Default 60000. */
   timeoutMs?: number;
-  /** Opsi axios tambahan (headers, adapter, dsb). */
+  /** Opsi axios aman yang diteruskan (headers, adapter, signal, auth). */
   axios?: Record<string, unknown>;
-  [option: string]: unknown;
+  headers?: Record<string, string>;
+  adapter?: unknown;
+  signal?: AbortSignal;
+  auth?: { username: string; password: string };
 }
 
 export interface SessionOptions {
@@ -123,11 +126,19 @@ export interface SessionOptions {
   } | Map<string, Record<string, unknown>>;
   /** Hanya tulis session kalau benar-benar berubah (hemat I/O Redis/DB). Default false. */
   onlyWhenChanged?: boolean;
+  /** Batas entry storage memori bawaan (LRU). Default 10000. */
+  maxEntries?: number;
+  /** TTL storage memori bawaan dalam ms. Default 24 jam. */
+  ttlMs?: number;
 }
 export interface TeleBibzOptions {
   allowedUpdates?: string[];
   /** Maximum active updates per bot process. Default: 256. Updates sharing a session key are serialized. */
   maxConcurrentUpdates?: number;
+  /** Maximum queued updates waiting for a slot. Default: 4096. */
+  maxPendingUpdates?: number;
+  /** Maximum Bot API JSON response size in bytes. Default: 50 MB. */
+  maxResponseBytes?: number;
   onError?: (err: unknown, ctx?: Context) => unknown;
   silent?: boolean;
   dropPending?: boolean;
@@ -281,8 +292,13 @@ export namespace btn {
   function disabled(text: string, style?: Color, iconId?: string): any;
 }
 export interface WebhookOptions {
+  /** Required unless allowUnauthenticatedWebhook is explicitly true. */
   secretToken?: string;
+  /** Local tests only: accept forged updates without Telegram secret verification. */
+  allowUnauthenticatedWebhook?: boolean;
   maxBodyBytes?: number;
+  /** Maximum time to read the request body. Default: 10000 ms. */
+  bodyTimeoutMs?: number;
   /** true = tunggu handler selesai sebelum membalas (serverless). Default false. */
   awaitProcessing?: boolean;
   /** Tolak update_id duplikat (Telegram retry). Default true. */
@@ -389,7 +405,7 @@ export function botInviteLink(username: string): string;
 export function privateTopicLink(username: string, messageThreadId: number): string;
 
 export function makeApi(token: string, transport?: TeleBibzOptions['transport'], transportOpts?: TeleBibzOptions): ApiClient;
-export function createTransport(token: string, opts?: { apiRoot?: string; proxy?: string; timeoutMs?: number; headers?: Record<string, string> }): TeleBibzOptions['transport'];
+export function createTransport(token: string, opts?: { apiRoot?: string; proxy?: string; timeoutMs?: number; uploadTimeoutMs?: number; maxResponseBytes?: number; headers?: Record<string, string> }): TeleBibzOptions['transport'];
 export function createDownloader(token: string, opts?: TeleBibzOptions): (filePath: string, dest: DownloadDest, opts?: DownloadOptions) => Promise<DownloadDest>;
 export class ApiError extends Error {
   description: string;
@@ -398,8 +414,8 @@ export class ApiError extends Error {
   payload?: any;
   parameters: Record<string, any>;
 }
-export function autoRetry(opts?: { maxRetry?: number; baseDelayMs?: number }): Function;
-export function throttler(opts?: { perSecond?: number }): Function;
+export function autoRetry(opts?: { maxRetry?: number; baseDelayMs?: number; maxWaitMs?: number }): Function;
+export function throttler(opts?: { perSecond?: number; maxQueue?: number }): Function;
 export function limiter(opts?: { windowMs?: number; limit?: number; onExceeded?: Handler }): Handler;
 export function broadcast(api: any, ids: Array<number | string>, message: any, opts?: { delay?: number }): Promise<any>;
 export function matchInlineQuery(trigger: string | RegExp): (ctx: Context) => boolean;

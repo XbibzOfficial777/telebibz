@@ -422,7 +422,7 @@ async function main() {
     const ctx = mkCtx();
     await mw(ctx, async () => { ctx.session.wizard.step = 3; });
     assert.equal(JSON.parse(store.get('1:2')).wizard.step, 3);
-    assert.equal(writes, 2);
+    assert.equal(writes, 1);
   });
 
   await test('filter typo ditolak saat registrasi, bukan melebar diam-diam', async () => {
@@ -587,6 +587,120 @@ async function main() {
     assert.equal((await menu.render({})).inline_keyboard[0][0].text, 'Notifikasi: Aktif');
     aktif = false;
     assert.equal((await menu.render({})).inline_keyboard[0][0].text, 'Notifikasi: Nonaktif');
+  });
+
+  await test('security: webhook secret wajib, antrean update dibatasi, token tidak bocor', async () => {
+    const util = require('util');
+    const bot = new TeleBibz('123456:TESTTOKEN', {
+      silent: true,
+      maxConcurrentUpdates: 1,
+      maxPendingUpdates: 1,
+      transport: async () => true,
+      proxy: 'https://user:password@example.test',
+    });
+    assert.throws(() => bot.webhook(), /secretToken wajib/);
+    assert.equal(Object.keys(bot).includes('token'), false);
+    assert.equal(Object.keys(bot).includes('opts'), false);
+    assert.doesNotMatch(util.inspect(bot), /TESTTOKEN|password/);
+    assert.doesNotMatch(JSON.stringify({ ...bot }), /TESTTOKEN|password/);
+
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    bot.on(':text', async () => { await gate; });
+    const handler = bot.webhook({ secretToken: 'secret-123' });
+    const invoke = async (id) => {
+      const body = JSON.stringify({ update_id: id, message: { text: 'x', from: { id }, chat: { id, type: 'private' } } });
+      const req = Readable.from([body]);
+      req.headers = { 'x-telegram-bot-api-secret-token': 'secret-123' };
+      req.method = 'POST';
+      let status = 0;
+      const res = { set statusCode(v) { status = v; }, setHeader() {}, end() {} };
+      await handler(req, res);
+      return status;
+    };
+    assert.equal(await invoke(1), 200); // aktif
+    assert.equal(await invoke(2), 200); // menunggu (1)
+    assert.equal(await invoke(3), 503); // antrean penuh, Telegram boleh retry
+    release();
+    await bot.drainWebhook();
+  });
+
+  await test('security: session bawaan LRU/TTL dan session kosong tidak disimpan', async () => {
+    const { session } = require('../lib/session');
+    const storage = new Map();
+    const mw = session({ storage, maxEntries: 2, ttlMs: 1000 });
+    const ctx = (id) => ({ from: { id }, chat: { id } });
+    await mw(ctx(1), async () => {});
+    assert.equal(storage.size, 0, 'session baru yang tidak disentuh tidak disimpan');
+
+    const bounded = session({ maxEntries: 2, ttlMs: 1000 });
+    for (const id of [1, 2, 3]) {
+      const c = ctx(id);
+      await bounded(c, async () => { c.session.value = id; });
+    }
+    // Entry tertua ter-evict: user 1 mulai dari session kosong lagi.
+    const again = ctx(1);
+    await bounded(again, async () => { assert.equal(again.session.value, undefined); });
+  });
+
+  await test('security: method/download path traversal dan payload rekursif ditolak', async () => {
+    const { createDownloader } = require('../lib/net');
+    const api = makeApi('123456:TESTTOKEN', async () => true);
+    await assert.rejects(() => api.callApi('https://example.test/steal', {}), /nama metode/);
+    await assert.rejects(() => api.callApi('../deleteWebhook', {}), /nama metode/);
+    const dl = createDownloader('123456:TESTTOKEN', { apiRoot: 'https://api.example.test' });
+    await assert.rejects(() => dl('../../bot123456:TESTTOKEN/deleteWebhook', 'x'), /file_path/);
+    await assert.rejects(() => dl('docs/%2e%2e/secret', 'x'), /file_path/);
+    const transport = createTransport('123456:TESTTOKEN', { apiRoot: 'https://api.example.test' });
+    const recursive = { toJSON() { return this; } };
+    await assert.rejects(() => transport('sendMessage', { chat_id: 1, recursive }), /sirkular/);
+  });
+
+  await test('security: throttler queue, Composer.hears string, menu id, File retry', async () => {
+    const { throttler } = require('../lib/ratelimit');
+    const run = throttler({ perSecond: 1, maxQueue: 1 });
+    const first = run(async () => true, 'sendMessage', {});
+    await assert.rejects(() => run(async () => true, 'sendMessage', {}), /antrean penuh/);
+    await first;
+
+    const { Composer } = require('../lib/composer');
+    let hits = 0;
+    const composer = new Composer().hears('ping', () => { hits++; });
+    await composer.run({ update: { message: { text: 'PING' } } });
+    assert.equal(hits, 1);
+
+    const { Menu } = require('../lib/menus');
+    assert.throws(() => new Menu('x'.repeat(61)), /callback_data/);
+
+    const tmp = path.join(os.tmpdir(), `telebibz-retry-${process.pid}.txt`);
+    await fs.rm(tmp, { force: true });
+    const file = new File(tmp);
+    await assert.rejects(() => file.data());
+    await fs.writeFile(tmp, 'ready');
+    try {
+      assert.equal((await file.data()).toString(), 'ready');
+    } finally {
+      await fs.rm(tmp, { force: true });
+    }
+  });
+
+  await test('security: stop saat launch masih init tidak memulai polling', async () => {
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    let getUpdates = 0;
+    const bot = new TeleBibz('123456:TESTTOKEN', {
+      silent: true,
+      transport: async (method) => {
+        if (method === 'getMe') { await gate; return { id: 1, is_bot: true, first_name: 'Bot', username: 'bot' }; }
+        if (method === 'getUpdates') getUpdates++;
+        return [];
+      },
+    });
+    const launched = bot.launch({ noSignalHandlers: true });
+    bot.stop();
+    release();
+    await launched;
+    assert.equal(getUpdates, 0);
   });
 
   await test('Seluruh 194 nama metode Bot API 10.5 lewat jalur callApi generic', async () => {

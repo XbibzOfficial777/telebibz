@@ -31,7 +31,7 @@ process.once('SIGTERM', shutdown);
 
 ## 在 Node.js 服务中使用 Webhook
 
-`bot.webhook()` 会返回 Node.js 请求处理器，可接收 Telegram 的更新 POST 请求并校验配置的密钥：
+`bot.webhook()` 会返回 Node.js 请求处理器，可接收 Telegram 的更新 POST 请求并要求且校验配置的密钥：
 
 ```js
 const http = require('node:http');

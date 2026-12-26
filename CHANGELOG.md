@@ -32,11 +32,20 @@
 - Animasi hero, reveal saat scroll, transisi navigasi, dan diagram arsitektur memakai `transform`/`opacity` sekali jalan, menghormati `prefers-reduced-motion`, dan tidak memakai library animasi tambahan.
 - Diagram tidak lagi menjebak scroll roda mouse/sentuh vertikal; zoom roda mouse memerlukan Ctrl/Cmd. Flow WhatsBibz yang tidak terpakai dihapus dari bundle docs.
 - Logo dan simbol dioptimasi dari total sekitar 3 MB menjadi sekitar 49 KB. CSS/registrasi komponen mati dibersihkan.
-- README Inggris/Indonesia dibersihkan dari badge berlebihan, statistik basi, dan klaim superlatif; angka diperbarui ke 194 metode, 10 contoh, dan 93 pemeriksaan offline.
+- README Inggris/Indonesia dibersihkan dari badge berlebihan, statistik basi, dan klaim superlatif; angka diperbarui ke 194 metode, 10 contoh, dan 98 pemeriksaan offline.
+
+### Keamanan
+
+- Axios dinaikkan ke `^1.23.0` untuk menutup CVE-2026-144616; dependency runtime/dev dan GitHub Actions diperbarui, action dipin ke commit SHA, dan audit CI memakai ambang `low` untuk seluruh dependency.
+- `bot.webhook()` sekarang mewajibkan `secretToken`. Mode tanpa autentikasi hanya tersedia lewat opt-in eksplisit `allowUnauthenticatedWebhook: true` untuk test lokal.
+- Antrean update (`maxPendingUpdates`, default 4096), session memori bawaan (LRU 10.000 entry + TTL 24 jam), antrean throttler, dan tugas `fork()` dibatasi agar flood tidak menumbuhkan memori tanpa batas. Webhook membalas `503` saat antrean penuh agar Telegram dapat retry.
+- Nama metode `callApi`, `file_path` unduhan, dan `apiRoot` divalidasi untuk mencegah traversal/SSRF dan pengiriman token lewat HTTP non-localhost. Respons Bot API dibatasi 50 MB dan unduhan file 100 MB secara default.
+- Token bot, opsi transport sensitif, dan payload `ApiError` tidak enumerable; debug log transport hanya mencatat nama method dan key payload.
+- Workflow docs dipisah menjadi job build read-only dan job deploy Pages; auto-publish menerbitkan versi `package.json` apa adanya bila lebih baru dari npm latest.
 
 ### Verifikasi dan batasan
 
-- Pemeriksaan offline naik menjadi **93** (59 fitur + 34 audit), ditambah typecheck TypeScript dan build dokumentasi.
+- Pemeriksaan offline naik menjadi **98** (59 fitur + 39 audit), ditambah typecheck TypeScript dan build dokumentasi.
 - `setMySettings` dan alur undangan owner belum diuji live dengan token bot sungguhan pada rilis ini; validasinya memakai transport mock dan server HTTP lokal.
 
 ## 3.2.1 — 2026-11-17

@@ -757,10 +757,10 @@ limit, callback basi, file kegedean, …). Override lewat
 ```js
 const http = require('http');
 http.createServer((req, res) =>
-  req.url === '/tg' ? bot.webhook()(req, res) : res.end('ok')
+  req.url === '/tg' ? bot.webhook({ secretToken: process.env.TG_WEBHOOK_SECRET })(req, res) : res.end('ok')
 ).listen(8443);
 
-// framework apa pun (Express/Fastify/Hono): pasang handler (req, res) dari bot.webhook()
+// framework apa pun (Express/Fastify/Hono): pasang handler (req, res) dari bot.webhook({ secretToken })
 // — atau serverless, langsung:
 await bot.handleUpdate(req.body);   // satu update mentah → pipeline penuh
 ```

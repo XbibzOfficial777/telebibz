@@ -760,10 +760,10 @@ stale callbacks, oversize files, …). Override with
 ```js
 const http = require('http');
 http.createServer((req, res) =>
-  req.url === '/tg' ? bot.webhook()(req, res) : res.end('ok')
+  req.url === '/tg' ? bot.webhook({ secretToken: process.env.TG_WEBHOOK_SECRET })(req, res) : res.end('ok')
 ).listen(8443);
 
-// any framework (Express/Fastify/Hono): mount the (req, res) handler from bot.webhook()
+// any framework (Express/Fastify/Hono): mount the (req, res) handler from bot.webhook({ secretToken })
 // or serverless, directly:
 await bot.handleUpdate(req.body);   // one raw update in → full pipeline
 ```
@@ -819,7 +819,7 @@ Run any of them with `BOT_TOKEN=123:abc node examples/01-quickstart.js`.
 ## Testing
 
 ```bash
-npm test          # 93 offline checks, including local HTTP transport + Bot API 10.5 tests
+npm test          # 98 offline checks, including local HTTP transport + Bot API 10.5 tests
 npm run typecheck # verify declarations and method-specific Bot API payload types
 ```
 

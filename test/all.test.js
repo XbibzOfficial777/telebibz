@@ -404,7 +404,7 @@ function fakeReq(update, headers = {}) {
 t('webhook(): balas 200 lebih dulu, handler jalan di latar belakang', async () => {
   const { bot, calls } = buatBot(); await boot(bot);
   bot.cmd('start', async (ctx) => { await new Promise((r) => setTimeout(r, 20)); await ctx.reply('hai webhook'); });
-  const handler = bot.webhook();
+  const handler = bot.webhook({ allowUnauthenticatedWebhook: true });
   const out = fakeRes();
   await handler(fakeReq(uMsg('/start')), out.res);
   assert.strictEqual(out.status, 200, 'harus 200 segera');
@@ -416,7 +416,7 @@ t('webhook(): balas 200 lebih dulu, handler jalan di latar belakang', async () =
 t('webhook(): update_id duplikat tidak diproses dua kali', async () => {
   const { bot, calls } = buatBot(); await boot(bot);
   bot.cmd('start', (ctx) => ctx.reply('sekali saja'));
-  const handler = bot.webhook({ awaitProcessing: true });
+  const handler = bot.webhook({ awaitProcessing: true, allowUnauthenticatedWebhook: true });
   const upd = uMsg('/start');
   const a = fakeRes(); await handler(fakeReq(upd), a.res);
   const b = fakeRes(); await handler(fakeReq(upd), b.res);
@@ -429,7 +429,7 @@ t('webhook(): update_id duplikat tidak diproses dua kali', async () => {
 t('webhook(): awaitProcessing=true menunggu handler (mode serverless)', async () => {
   const { bot, calls } = buatBot(); await boot(bot);
   bot.cmd('start', (ctx) => ctx.reply('tunggu dulu'));
-  const handler = bot.webhook({ awaitProcessing: true });
+  const handler = bot.webhook({ awaitProcessing: true, allowUnauthenticatedWebhook: true });
   const out = fakeRes();
   await handler(fakeReq(uMsg('/start')), out.res);
   assert.strictEqual(out.status, 200);
@@ -679,17 +679,19 @@ t('session onlyWhenChanged tidak menulis ulang session yang tidak berubah', asyn
   };
   const mw = session({ initial: () => ({ n: 0 }), storage, onlyWhenChanged: true });
   await mw({ from: { id: 1 }, chat: { id: 2 }, session: undefined }, async () => {});
-  assert.strictEqual(writes, 1, 'session baru tetap ditulis sekali');
+  assert.strictEqual(writes, 0, 'session baru yang tidak disentuh tidak disimpan');
   await mw({ from: { id: 1 }, chat: { id: 2 } }, async () => {});
-  assert.strictEqual(writes, 1, 'tidak ada perubahan → tidak menulis');
+  assert.strictEqual(writes, 0, 'tidak ada perubahan → tidak menulis');
   const ctx2 = { from: { id: 1 }, chat: { id: 2 } };
   await mw(ctx2, async () => { ctx2.session.n = 5; });
-  assert.strictEqual(writes, 2, 'ada perubahan → menulis');
-  // default (tanpa onlyWhenChanged) tetap menulis setiap update seperti sebelumnya
+  assert.strictEqual(writes, 1, 'ada perubahan → menulis');
+  // default (tanpa onlyWhenChanged) tetap menulis session yang sudah ada;
+  // session baru yang tidak disentuh tetap tidak disimpan.
   const mw2 = session({ initial: () => ({ n: 0 }), storage });
+  const ctx9 = { from: { id: 9 }, chat: { id: 9 } };
+  await mw2(ctx9, async () => { ctx9.session.n = 1; });
   await mw2({ from: { id: 9 }, chat: { id: 9 } }, async () => {});
-  await mw2({ from: { id: 9 }, chat: { id: 9 } }, async () => {});
-  assert.strictEqual(writes, 4);
+  assert.strictEqual(writes, 3);
 });
 
 
@@ -872,7 +874,7 @@ t('webhook: update gagal diproses tidak ditandai duplikat, retry Telegram jalan'
   const { bot } = buatBot({}, { onError: () => { throw new Error('onError ikut gagal'); } });
   await boot(bot);
   bot.on('message', () => { attempts++; if (attempts === 1) throw new Error('handler gagal'); });
-  const handler = bot.webhook({ awaitProcessing: true });
+  const handler = bot.webhook({ awaitProcessing: true, allowUnauthenticatedWebhook: true });
   const call = async () => {
     const req = Readable.from([Buffer.from(JSON.stringify({
       update_id: 777, message: { message_id: 1, from: USER, chat: CHAT, date: 1, text: 'halo' },

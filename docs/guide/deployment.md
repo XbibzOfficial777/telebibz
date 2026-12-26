@@ -33,7 +33,7 @@ process.once('SIGTERM', shutdown);
 
 ## Webhook pada server Node.js
 
-Webhook memerlukan URL HTTPS publik yang dapat dijangkau Telegram. `bot.webhook()` menghasilkan handler `(req, res)` Node.js murni, membatasi body request, memeriksa method POST, dan bila `secretToken` diberikan akan membandingkannya dengan header Telegram menggunakan perbandingan waktu-konstan.
+Webhook memerlukan URL HTTPS publik yang dapat dijangkau Telegram. `bot.webhook()` menghasilkan handler `(req, res)` Node.js murni, membatasi body request, memeriksa method POST, dan `secretToken` wajib diisi; handler membandingkannya dengan header Telegram menggunakan perbandingan waktu-konstan.
 
 ```js
 const http = require('node:http');
